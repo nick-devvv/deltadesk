@@ -442,3 +442,29 @@ curl -s "$B/api/alerts?k=$K" | python3 -c 'import json,sys; print(json.load(sys.
 ```
 
 What to send Nick: the VOID rows, the four rules' trades and P/L, and the phone kinds. Every number is PAPER (simulated fills), not real money.
+
+## 20. The desk's own news feed (added 2026-12-04)
+
+**Why.** Nick, 2026-12-04: "the news tab isnt updating". The News page only showed headlines that Chart's 20-minute news routine POSTed to `http://127.0.0.1:8765/api/news`. That address is the desk on Chart's own computer, which stopped running a desk at the server move (2026-11-13), so the routine's posts most likely go nowhere. The page also only reloaded when a news alert arrived.
+
+**What's new.**
+- `news_feed.py` (`newsfeed-1`): pulls headlines every 60 s (weekdays 04:00-20:00 ET; every 10 min otherwise) from Alpaca's news API (Benzinga), with the desk's paper key through `broker._req` (data host only). Impact is labeled in code: **high** = macro words (Fed, CPI, payrolls, tariffs ...) or SPY/QQQ/IWM/DIA tagged; **medium** = a watched ticker (mega caps, the 4 rules' ETFs, the watchlist); **low** = the rest (under "All"). Stored through `alerts.add_news` (same de-duplication); high/medium raise a desk alert. Phone alerts unchanged (`news` is not in `phone_alert_kinds`). Never trades. `NEWSFEED_OFF=1` turns it off.
+- `GET /api/news/status`: running, last poll, last error, headlines added.
+- News page: reloads every 30 s while open (every 2 min elsewhere, for the bottom tape) and shows "Live feed: ..., checked HH:MM" or the error.
+- **Chart's routines** (news scan, X scan, morning, review) still point at `127.0.0.1:8765`. They need the server's address (Tailscale `nicks-desk`), or to run their `curl` over SSH on the server. Nick asks Chart to fix them; the desk's own feed works either way.
+- **Tests:** `tests/test_news_feed.py` (6, no network); `tests/test_v4_ui_page.py` endpoint inventory adds `api/news/status`. Full suite 683 passed, 1 skipped.
+
+**Update.** After 4:15 PM ET: "Update the desk: run ~/desk/deploy/update.sh on the server and show me the whole output."
+
+**Checks after the update** (Chart):
+
+```
+K=$(cat ~/desk/DESK_TOKEN.txt); B=http://127.0.0.1:8765
+sleep 90; curl -s "$B/api/news/status?k=$K"            # running true, last_ok set, last_error null, added > 0
+curl -s "$B/api/news?limit=5&k=$K" | python3 -c 'import json,sys; [print(r["at"], r["impact"], r["headline"][:80]) for r in json.load(sys.stdin)]'
+curl -s "$B/api/chart?t=SPY&tf=1&k=$K" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("status"))'   # chart feed: live (stream) or polling (REST)?
+curl -s "$B/api/schwab/status?k=$K" | head -c 600
+```
+
+What to send Nick: the news status line, the 5 newest headlines, and the chart feed state (that tells whether the chart delay is the Schwab stream falling back to REST).
+

@@ -20,6 +20,7 @@ Main endpoints:
   GET/POST /api/watchlist     other tickers: quotes, earnings date; {"add":"NVDA"} / {"remove":"NVDA"}
   GET  /api/alt?t=NVDA        optional Quiver data (QUIVER_KEY): congress trades, short volume, WSB, lobbying, contracts
   GET  /api/schwab/status|login, POST /api/schwab/connect|disconnect|restart-stream   Schwab market data (market data only)
+  GET      /api/news/status  the desk's own news feed (news_feed.py): last poll, errors, count
   GET/POST /api/news         Chart's news scan posts headlines {"items":[{headline,source,time,tickers,impact,direction,why}]}
   GET/POST /api/alerts       alert toggles (setups, moves, news); phone push via NTFY_TOPIC (ntfy app)
   GET  /api/chart?t=ANY&tf=1|2|5|15&ext=0|1&since=<unix s>  desk chart (since = live tail only)
@@ -400,6 +401,9 @@ class H(BaseHTTPRequestHandler):
                 return self._json(core.policy())
             if u.path == "/api/news":
                 return self._json(alerts.recent_news(int(q.get("limit", ["20"])[0] or 20)))
+            if u.path == "/api/news/status":            # the desk's own Alpaca news feed (news_feed.py)
+                import news_feed
+                return self._json(news_feed.status())
             if u.path == "/api/alerts":
                 return self._json(alerts.settings())
             if u.path == "/api/schwab/status":
@@ -883,6 +887,11 @@ if __name__ == "__main__":
         print("v4 option-chain logger (data/chains, research budget):", "started" if chain_logger.start() else "off", flush=True)
     except Exception as e:
         print("Scanner not started:", e, flush=True)
+    try:                                           # the desk's own live news feed (Alpaca/Benzinga; Nick 2026-12-04)
+        import news_feed
+        print("News feed (Alpaca, every 60 s):", "started" if news_feed.start() else "off", flush=True)
+    except Exception as e:
+        print("News feed not started:", e, flush=True)
     try:                                           # the ETF swing ledger (paper, held overnight; own thread and risk book)
         import etf10_rsi2
         print("v4 ETF swing ledger (etf10_rsi2, paper, held overnight):", "started" if etf10_rsi2.start() else "off", flush=True)
