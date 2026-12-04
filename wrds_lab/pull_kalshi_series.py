@@ -121,8 +121,10 @@ def main():
     print(f"{len(pick)} series", flush=True)
     for k, s in enumerate(sorted(pick)):
         ms = [m for m in markets(s) if m.get("market_type") == "binary" and m.get("result") in ("yes", "no")]
-        for m in ms:
+        for j, m in enumerate(ms):
             trades(s, m)
+            if j and j % 250 == 0:
+                print(f"    {s}: {j}/{len(ms)} markets", flush=True)
         print(f"[{k + 1}/{len(pick)}] {s}: {len(ms)} settled markets", flush=True)
     print("done", flush=True)
 
