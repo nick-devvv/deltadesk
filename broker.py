@@ -90,6 +90,23 @@ def bars_multi(tickers, start_iso, timeframe="15Min"):
     return {t: [b["c"] for b in bs] for t, bs in (j.get("bars") or {}).items()}, None
 
 
+def bars_1m(ticker, days=5):
+    """1-minute bars for one stock from Alpaca IEX (real time, one exchange, free with the paper key), as an ET-indexed
+    Open..Volume frame. Used only by marketdata.Fallback when Schwab isn't connected: fresher than Yahoo, but IEX volume
+    is that one exchange's. Returns (frame_or_None, error)."""
+    import pandas as pd
+    start = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=days + 3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    q = urllib.parse.urlencode({"timeframe": "1Min", "start": start, "feed": "iex", "limit": 10000, "sort": "asc"})
+    j, err = _req("GET", DATA, f"/v2/stocks/{urllib.parse.quote(ticker.upper())}/bars?{q}")
+    rows = (j or {}).get("bars") or []
+    if not rows:
+        return None, err or "no bars"
+    df = pd.DataFrame({"Open": [b["o"] for b in rows], "High": [b["h"] for b in rows], "Low": [b["l"] for b in rows],
+                       "Close": [b["c"] for b in rows], "Volume": [float(b.get("v") or 0) for b in rows]},
+                      index=pd.DatetimeIndex(pd.to_datetime([b["t"] for b in rows], utc=True)).tz_convert("America/New_York"))
+    return df, None
+
+
 def option_quote(symbol):
     j, err = _req("GET", DATA, f"/v1beta1/options/quotes/latest?symbols={symbol}&feed=indicative")
     qd = ((j or {}).get("quotes") or {}).get(symbol)
