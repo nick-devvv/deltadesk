@@ -5,7 +5,7 @@ Series: tickers starting with KXHIGH, and tickers containing MENTION, from the p
 Markets: /historical/markets (settled before the archive cutoff) and /markets?status=settled (after it).
 Trades: /historical/trades per market; markets listed live also get /markets/trades, merged by trade_id.
 Output (outside git): ~/trading/data/kalshi/{series.json, markets/<SERIES>.json, trades/<SERIES>/<TICKER>.json.gz}.
-Resumable; never deletes. Throttled to about 12 requests a second with backoff on 429.
+Resumable; never deletes. Throttled to about 15 requests a second with backoff on 429.
 Usage: python3 wrds_lab/pull_kalshi_series.py [KXHIGH|MENTION]
 """
 import gzip
@@ -19,7 +19,7 @@ import urllib.request
 
 API = "https://api.elections.kalshi.com/trade-api/v2"
 OUT = os.path.expanduser("~/trading/data/kalshi")
-PAUSE = 0.085
+PAUSE = 0.065
 _last = [0.0]
 
 
@@ -94,8 +94,9 @@ def trades(series, m):
     if m["_src"] == "live":
         tr += paged("/markets/trades", {"ticker": m["ticker"]}, "trades")
     uniq = {t["trade_id"]: t for t in tr}
-    with gzip.open(tp, "wt") as f:
+    with gzip.open(tp + ".tmp", "wt") as f:
         json.dump(sorted(uniq.values(), key=lambda t: t["created_time"]), f)
+    os.replace(tp + ".tmp", tp)
 
 
 def main():
