@@ -5,12 +5,13 @@ Series: tickers starting with KXHIGH, and tickers containing MENTION, from the p
 Markets: /historical/markets (settled before the archive cutoff) and /markets?status=settled (after it).
 Trades: /historical/trades per market; markets listed live also get /markets/trades, merged by trade_id.
 Output (outside git): ~/trading/data/kalshi/{series.json, markets/<SERIES>.json, trades/<SERIES>/<TICKER>.json.gz}.
-Resumable; never deletes. Throttled to about 15 requests a second with backoff on 429.
+Resumable; never deletes; stops cleanly if free disk would drop under 25 GB. Throttled to about 15 requests a second with backoff on 429.
 Usage: python3 wrds_lab/pull_kalshi_series.py [KXHIGH|MENTION]
 """
 import gzip
 import json
 import os
+import shutil
 import sys
 import time
 import urllib.error
@@ -20,6 +21,7 @@ import urllib.request
 API = "https://api.elections.kalshi.com/trade-api/v2"
 OUT = os.path.expanduser("~/trading/data/kalshi")
 PAUSE = 0.065
+MIN_FREE_GB = 25.5          # Nick: keep at least 25 GB free on the Mac; stop (resumable) before crossing it
 _last = [0.0]
 
 
@@ -84,7 +86,18 @@ def markets(series):
     return rows
 
 
+class LowDisk(SystemExit):
+    pass
+
+
+def check_disk():
+    free = shutil.disk_usage(os.path.expanduser("~")).free / 1e9
+    if free < MIN_FREE_GB:
+        raise LowDisk(f"STOPPED: free disk {free:.1f} GB is under {MIN_FREE_GB} GB; pull paused, resumable")
+
+
 def trades(series, m):
+    check_disk()
     d = os.path.join(OUT, "trades", series)
     tp = os.path.join(d, f"{m['ticker'].replace('/', '_')}.json.gz")
     if os.path.exists(tp):
