@@ -12,6 +12,7 @@ Forward trades count from config "four_rules_since" (2026-11-13: the desk's firs
 computer slept before that have gaps, deploy/VPS_MOVE.md). A trade counts on the day it was opened.
 """
 import retire
+import rule_report
 import store
 import v4report as R
 import v4store as S
@@ -107,7 +108,8 @@ def _v4_card(rule, start):
             "expectancy": m.get("expectancy"), "avg_win": m.get("avg_win"), "avg_loss": m.get("avg_loss"),
             "profit_factor": m.get("profit_factor"), "max_drawdown": m.get("max_drawdown"),
             "open": opens, "open_pl": round(sum(marks), 2) if marks else None, "recent": recent, "curve": _curve(tr),
-            "backtest": {k: bt[k] for k in ("label", "line", "win_rate")}, "label": "PAPER (simulated fills)"}
+            "report": rule_report.build(tr, start=start), "backtest": {k: bt[k] for k in ("label", "line", "win_rate")},
+            "label": "PAPER (simulated fills)"}
 
 
 def _noise_card(start):
@@ -141,7 +143,8 @@ def _noise_card(start):
             "hold": "Same day", "size": "1 contract", "trading": not retire.is_retired(led), "trades": m["trades"],
             "win_rate": m.get("win_rate"), "net": m.get("net", 0.0), "expectancy": m.get("expectancy"),
             "avg_win": m.get("avg_win"), "avg_loss": m.get("avg_loss"), "profit_factor": m.get("profit_factor"),
-            "open": opens, "recent": recent, "void": void, "curve": _curve(tr), "backtest": T42,
+            "open": opens, "recent": recent, "void": void, "curve": _curve(tr), "report": rule_report.build(tr, start=start),
+            "backtest": T42,
             "label": "PAPER (simulated fills)"}
 
 

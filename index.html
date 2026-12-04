@@ -2112,6 +2112,18 @@ function frRows(r){
   const all = [...open, ...done, ...voids];
   return all.length ? all.join("") : '<div class="empty">No trades yet.</div>';
 }
+function frReport(x){                                              // QuantStats-style: monthly returns, drawdown, Sharpe (PAPER)
+  if (!x || !x.trades) return "";
+  const mo = (x.months || []).map(m => `<tr><td>${esc(m.month)}</td><td class="${tone(m.pl)}">${money(m.pl)}</td><td class="${tone(m.ret_pct)}">${m.ret_pct >= 0 ? "+" : ""}${m.ret_pct.toFixed(2)}%</td></tr>`).join("");
+  return `<details class="more"><summary>Report: monthly returns, drawdown, Sharpe</summary>
+    <dl><dt>Return on ${usd(x.capital)}</dt><dd class="${tone(x.total_return_pct)}">${x.total_return_pct >= 0 ? "+" : ""}${x.total_return_pct.toFixed(2)}%</dd>
+      <dt>Sharpe</dt><dd>${x.sharpe != null ? x.sharpe.toFixed(2) : `n/a (needs 10 trading days, has ${x.days})`}</dd>
+      <dt>Max drawdown</dt><dd class="d">${x.max_dd_usd ? "-" + usd(x.max_dd_usd) + " (" + x.max_dd_pct.toFixed(2) + "%)" : "none yet"}</dd>
+      <dt>Now below peak</dt><dd>${x.cur_dd_usd ? "-" + usd(x.cur_dd_usd) : "at the peak"}</dd>
+      <dt>Best / worst day</dt><dd>${x.best_day ? money(x.best_day.pl) + " / " + money(x.worst_day.pl) : "-"}</dd></dl>
+    <table><thead><tr><th>Month</th><th>P/L</th><th>Return</th></tr></thead><tbody>${mo}</tbody></table>
+    <p class="m" style="font-size:11.5px;margin:6px 0 0">PAPER (simulated fills). Simple returns on a fixed base, not compounded. Sharpe uses daily P/L, risk-free 0.</p></details>`;
+}
 function frCard(r, n){
   const won = r.trades ? Math.round((r.win_rate || 0) * r.trades / 100) : 0, need = r.needed || 40;
   const openN = (r.open || []).length, openTxt = openN ? `${openN}${r.open_pl != null ? ` (${money(r.open_pl)})` : ""}` : "none";
@@ -2128,6 +2140,7 @@ function frCard(r, n){
       <dt>Open now</dt><dd>${openTxt}</dd>
       <dt>Holds</dt><dd>${esc(r.hold)} · ${esc(r.size)}</dd></dl>
     <p class="btl"><span class="chip bt">BACKTEST</span> ${esc(String(r.backtest.label || "").replace(/^BACKTEST\s*/, ""))}: ${esc(r.backtest.line)}</p>
+    ${frReport(r.report)}
     <details class="more"><summary>Trades${openN ? ` (${openN} open)` : ""}</summary>${frRows(r)}</details></section>`;
 }
 async function loadFour(){
