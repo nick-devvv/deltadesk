@@ -112,6 +112,16 @@ def quote_latest(ticker):
     return {"bid": float(qt["bp"]), "ask": float(qt["ap"]), "t": qt.get("t"), "src": "Alpaca IEX (one exchange)"}
 
 
+def recent_trades(ticker, n=24):
+    """Most recent prints, newest first: ([{t, p, s}], err). Alpaca IEX is ONE exchange, free with paper keys."""
+    import datetime as dt
+    start = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=4)).strftime("%Y-%m-%dT00:00:00Z")
+    q = urllib.parse.urlencode({"start": start, "limit": int(n), "feed": "iex", "sort": "desc"})
+    j, err = _req("GET", DATA, f"/v2/stocks/{urllib.parse.quote(ticker.upper())}/trades?{q}")
+    rows = [{"t": x.get("t"), "p": float(x["p"]), "s": int(x.get("s") or 0)} for x in ((j or {}).get("trades") or []) if x.get("p")]
+    return (rows, None) if rows else (None, err or "no prints")
+
+
 def option_quote(symbol):
     j, err = _req("GET", DATA, f"/v1beta1/options/quotes/latest?symbols={symbol}&feed=indicative")
     qd = ((j or {}).get("quotes") or {}).get(symbol)
