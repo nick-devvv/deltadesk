@@ -3316,12 +3316,16 @@ var Live = (() => {
     if (busy || (!force && Date.now() - last < 4000)) return;
     busy = true; last = Date.now();
     try{
-      const [core_, wl, sc, rules, lad, tape] = await Promise.all([get("api/v4/live"), get("api/watchlist"), get("api/scanner"), get("api/v4/rules"), get(`api/v4/ladder?t=${encodeURIComponent(T())}`), get(`api/v4/tape?t=${encodeURIComponent(T())}`)]);
-      D = core_ && !core_.__err ? core_ : null;
-      LiveChart.bands();
-      renderWatch(wl); renderScan(sc); renderRules(rules); renderTape(tape); renderLadder(lad); renderPl(); renderEquity(); renderPlan(); renderToday(); bandNote(); renderAlerts();
+      // every panel draws as its own data arrives: one slow source (the watchlist's cold lookups) never holds the others at "Loading…"
+      const q = encodeURIComponent(T());
       $("#lvTapeSym").textContent = T();
-      renderPositions(); renderNews();
+      const jobs = [
+        get("api/v4/live").then(c => { D = c && !c.__err ? c : null; LiveChart.bands(); renderPl(); renderEquity(); renderPlan(); renderToday(); bandNote(); }),
+        get("api/watchlist").then(renderWatch), get("api/scanner").then(renderScan), get("api/v4/rules").then(renderRules),
+        get(`api/v4/ladder?t=${q}`).then(renderLadder), get(`api/v4/tape?t=${q}`).then(renderTape),
+        renderPositions(), renderNews()];
+      renderAlerts();
+      await Promise.allSettled(jobs);
     } finally { busy = false; }
   }
   let started = false;
