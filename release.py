@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 RELEASE = "4.0"
-RELEASE_ID = "2026-11-17.v4-four-rules"   # four-rules: only the 4 rules + noise trade, the 4 Rules tab, noise band phone alerts, expired options VOID; v4-copilot added copilot (B8 pattern alerts + B5 event flags + B9 paper shadows + B4 report card); v4-core-sso adds core_sso (T44 SSO core + SGOV park, paper); core_trend new buys off; v4-core-trend added core_trend
+RELEASE_ID = "2026-12-04.v4-newsfeed"   # newsfeed: the desk pulls its own news (Alpaca/Benzinga, every 60 s), News page refreshes itself; four-rules: only the 4 rules + noise trade, the 4 Rules tab, noise band phone alerts, expired options VOID; v4-copilot added copilot (B8 pattern alerts + B5 event flags + B9 paper shadows + B4 report card); v4-core-sso adds core_sso (T44 SSO core + SGOV park, paper); core_trend new buys off; v4-core-trend added core_trend
 HERE = Path(__file__).resolve().parent
 SOURCE_GLOBS = ("*.py", "index.html", "config/*.json", "grok/*.md", "grok/*.json")
 

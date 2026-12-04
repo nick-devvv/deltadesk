@@ -930,7 +930,7 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
     <!-- NEWS: one card per story, key stories first (Nick 2026-11-16: "the news tab is so small ... sometimes news repeats") -->
     <section class="view page" id="v-news" hidden aria-label="News">
       <div class="newshead"><h1>News</h1>
-        <div class="seg" role="group" aria-label="Which stories" id="newsSeg"><button type="button" data-nf="key" aria-pressed="true" title="High and medium impact only">Key</button><button type="button" data-nf="all" aria-pressed="false">All</button></div></div>
+        <div class="seg" role="group" aria-label="Which stories" id="newsSeg"><button type="button" data-nf="key" aria-pressed="true" title="High and medium impact only">Key</button><button type="button" data-nf="all" aria-pressed="false">All</button></div><span class="m" id="newsFeed" aria-live="off"></span></div>
       <div id="pane-news" role="region" aria-live="polite"><div class="newslist" id="newsList"><div class="empty">No market-moving news yet.</div></div></div>
     </section>
 
@@ -1635,7 +1635,14 @@ async function loadNews(){
     NEWS = NEWS_ALL.filter(x => x.impact !== "low").slice(0, 30); renderTape();
     renderNews();
   }catch(e){}
+  try{                                            // the desk's own feed (news_feed.py): say when it last pulled, or why not
+    const f = await api("api/news/status"), el = $("#newsFeed");
+    if (el && f) el.textContent = f.running ? (f.last_error ? "Live feed error: " + f.last_error : "Live feed: " + (f.source || "") + (f.last_ok ? ", checked " + hhmm(f.last_ok) : ""))
+                                            : "Live feed off" + (f.last_error ? " (" + f.last_error + ")" : "");
+  }catch(e){}
 }
+setInterval(() => { if (document.hidden) return; if (!$("#v-news").hidden) loadNews(); }, 30000);   // News page: refresh every 30 s
+setInterval(() => { if (!document.hidden && $("#v-news").hidden) loadNews(); }, 120000);            // elsewhere: keep the tape's headlines fresh
 /* ---------- bottom tape: watchlist prices, then the latest headlines ---------- */
 let NEWS = [], tapeKey = "";
 function renderTape(){

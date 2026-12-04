@@ -20,7 +20,7 @@ HTML = (ROOT / "index.html").read_text()
 
 # Every endpoint the page called before the refresh, plus api/health (an existing endpoint the Today page now reads).
 ENDPOINTS = [
-    "api/state", "api/command", "api/chart", "api/chain", "api/watchlist", "api/news", "api/symbol", "api/alt", "api/alerts",
+    "api/state", "api/command", "api/chart", "api/chain", "api/watchlist", "api/news", "api/news/status", "api/symbol", "api/alt", "api/alerts",
     "api/journal", "api/history", "api/trade_note", "api/export.csv", "api/calendar", "api/breakdown", "api/lessons",
     "api/portfolios", "api/candidates", "api/paper/pause", "api/scanner", "api/setups", "api/catalysts", "api/catalysts/search",
     "api/earnings", "api/assess", "api/autopilot", "api/markets/settings", "api/evaluation", "api/strategies", "api/lab", "api/lab/report",
