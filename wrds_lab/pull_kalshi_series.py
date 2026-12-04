@@ -12,6 +12,8 @@ import gzip
 import json
 import os
 import shutil
+import signal
+import socket
 import sys
 import time
 import urllib.error
@@ -23,6 +25,23 @@ OUT = os.path.expanduser("~/trading/data/kalshi")
 PAUSE = 0.065
 MIN_FREE_GB = 25.5          # Nick: keep at least 25 GB free on the Mac; stop (resumable) before crossing it
 _last = [0.0]
+REQ_TIMEOUT, HARD_DEADLINE = 30, 90      # socket timeout per connect/read; wall-clock cap per request
+socket.setdefaulttimeout(REQ_TIMEOUT)
+
+
+class Deadline(Exception):
+    pass
+
+
+def _alarm(signum, frame):
+    raise Deadline(f"request exceeded {HARD_DEADLINE}s")
+
+
+signal.signal(signal.SIGALRM, _alarm)
+
+
+def log(msg):
+    print(f"{time.strftime('%H:%M:%S')} {msg}", flush=True)
 
 
 def get(path, params):
@@ -33,15 +52,22 @@ def get(path, params):
             time.sleep(wait)
         _last[0] = time.time()
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "research-script"})
-            return json.load(urllib.request.urlopen(req, timeout=60))
+            signal.alarm(HARD_DEADLINE)
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "research-script"})
+                return json.load(urllib.request.urlopen(req, timeout=REQ_TIMEOUT))
+            finally:
+                signal.alarm(0)
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 return None
             if exc.code == 400:
                 raise RuntimeError(f"{path} bad request: {exc.read()[:200]!r}") from exc
-            time.sleep(min(60, 2 ** k) if exc.code == 429 else 2 ** k)
-        except Exception:  # noqa: BLE001
+            back = min(60, 2 ** k) if exc.code == 429 else 2 ** k
+            log(f"retry {k + 1}/8 {path} HTTP {exc.code}, waiting {back}s")
+            time.sleep(back)
+        except Exception as exc:  # noqa: BLE001  (timeouts, Deadline, connection resets)
+            log(f"retry {k + 1}/8 {path} {type(exc).__name__}: {str(exc)[:80]}, waiting {2 ** k}s")
             time.sleep(2 ** k)
     raise RuntimeError(f"{path} failed after retries")
 
@@ -123,9 +149,9 @@ def main():
         ms = [m for m in markets(s) if m.get("market_type") == "binary" and m.get("result") in ("yes", "no")]
         for j, m in enumerate(ms):
             trades(s, m)
-            if j and j % 250 == 0:
-                print(f"    {s}: {j}/{len(ms)} markets", flush=True)
-        print(f"[{k + 1}/{len(pick)}] {s}: {len(ms)} settled markets", flush=True)
+            if j and j % 100 == 0:
+                log(f"    {s}: {j}/{len(ms)} markets")
+        log(f"[{k + 1}/{len(pick)}] {s}: {len(ms)} settled markets")
     print("done", flush=True)
 
 
