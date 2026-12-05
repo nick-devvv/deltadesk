@@ -48,6 +48,18 @@ def get(path, q):
     if path == "/api/v4/rules":
         import four_rules
         return four_rules.view()
+    if path == "/api/v4/live":              # the Live page's own numbers (live_view.py); read only
+        import live_view
+        return live_view.build()
+    if path == "/api/v4/ladder":
+        import live_view
+        return live_view.ladder(str(_one(q, "t", "SPY")).upper()[:6], _one(q, "exp"))
+    if path == "/api/v4/tape":
+        import live_view
+        return live_view.tape(str(_one(q, "t", "SPY")).upper()[:6])
+    if path == "/api/v4/review":            # the Review section (review_labels.py): journal, loss sort, scorecard
+        import review_labels
+        return review_labels.view()
     if path == "/api/v4/chains":
         import chain_logger
         return chain_logger.status()
@@ -149,6 +161,10 @@ def post(path, body):
         return v4risk.kill(str((body or {}).get("reason") or "kill switch (API)")[:120])
     if path == "/api/v4/enable":
         return v4risk.enable(bool((body or {}).get("on", True)))
+    if path == "/api/v4/review/note":        # Nick's own note / class override: a new label row, the code's row is never edited
+        import review_labels
+        b = body or {}
+        return review_labels.annotate(str(b.get("trade_id") or "")[:200], b.get("note"), b.get("override_class"))
     if path == "/api/v4/copilot/feedback":
         import copilot
         b = body or {}

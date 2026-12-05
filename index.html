@@ -708,6 +708,63 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
 }
 @media (max-width:400px){ .brand b{display:none} header{gap:6px 8px} .seg button{padding:6px 6px} .ibtn{width:32px;height:32px} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tape{overflow-x:auto}}
+/* ---------- Live page (mockup v4, approved 2026-12-04): dense three-column desk. Written from scratch. ---------- */
+#v-live{overflow:auto;padding:6px}
+.lv-grid{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,2.6fr) minmax(280px,1fr);gap:6px;align-items:start}
+.lv-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lv-pn{background:var(--glass);border:1px solid var(--line);border-radius:6px;min-width:0;overflow:hidden}
+.lv-pn>h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font:700 10.5px var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);padding:5px 8px;border-bottom:1px solid var(--line);background:var(--glass-2)}
+.lv-pn>h3 span{font:500 10.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.lv-pn table{width:100%;border-collapse:collapse;font-size:11.5px}
+.lv-pn th{font:600 10px var(--sans);color:var(--ink-3);text-align:right;padding:2px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.lv-pn th:first-child,.lv-pn td:first-child,.lv-pn th.l{text-align:left}
+.lv-pn td{padding:2px 6px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lv-pn td.l{text-align:left;white-space:normal}
+.lv-pn tr.lv-click{cursor:pointer}.lv-pn tr.lv-click:hover{background:var(--hover)}
+.lv-pn .u{color:var(--up)}.lv-pn .d{color:var(--down)}.lv-pn .w{color:var(--warn)}.lv-pn .m{color:var(--ink-3)}
+.lv-empty{padding:9px 10px;color:var(--ink-3);font-size:11.5px;line-height:1.4}
+.lv-tag{font:600 9.5px var(--sans);border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--ink-3);margin-left:4px}
+.lv-chartbar{display:flex;gap:6px;align-items:center;padding:4px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lv-chartbar .seg{display:flex;gap:2px}
+.lv-chartbar .seg button{font:600 11px var(--sans);padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink-2);cursor:pointer}
+.lv-chartbar .seg button[aria-pressed=true]{background:var(--brand-t);border-color:var(--line-2);color:var(--ink)}
+.lv-chartbar .lv-px{margin-left:auto;font:700 18px var(--disp)}
+#lvChartWrap{position:relative;height:340px}
+#lvChart{position:absolute;inset:0}
+#lvChartWrap .lgd{position:absolute;left:8px;top:4px;z-index:3;display:flex;gap:10px;font-size:10.5px;color:var(--ink-2);pointer-events:none}
+#lvGoLive{position:absolute;right:10px;bottom:28px;z-index:4}
+.lv-bandnote{padding:3px 8px;font-size:10.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+.lv-ladder td.k{background:var(--glass-2);font-weight:700;text-align:center;color:var(--ink)}
+.lv-ladder th.k{text-align:center}.lv-ladder .sp{border-left:1px solid var(--line)}
+.lv-ladder tr.atm td{background:var(--warn-t)}
+.lv-ladder tr.fit td:first-child:before{content:"\25CF ";color:var(--up)}
+.lv-ladder td.cl{text-align:left}
+.lv-eq{display:flex;gap:16px;padding:5px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lv-eq div{font-size:10px;color:var(--ink-3)}.lv-eq b{display:block;font:700 15px var(--disp);color:var(--ink)}
+.lv-news,.lv-alerts{max-height:170px;overflow:auto}
+.lv-news div,.lv-alerts div{padding:3px 8px;border-bottom:1px solid var(--line);font-size:11.5px;display:flex;gap:8px}
+.lv-news time,.lv-alerts time{color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums}
+.lv-chat{max-height:180px;overflow:auto;padding:4px 8px;font-size:11.5px}
+.lv-chat .you{text-align:right;margin:3px 0}.lv-chat .you span{background:var(--brand-t);border:1px solid var(--line-2);border-radius:10px;padding:2px 8px;display:inline-block}
+.lv-chat .desk{color:var(--ink-2);margin:3px 0;white-space:pre-wrap}
+.lv-chatform{display:flex;gap:4px;padding:4px 8px;border-top:1px solid var(--line)}
+.lv-chatform input{flex:1;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:5px;color:var(--ink);padding:4px 8px;font:12px var(--sans)}
+.lv-chatform button{font:600 11px var(--sans);padding:3px 10px;border-radius:5px;border:1px solid var(--line-2);background:var(--brand-t);color:var(--ink);cursor:pointer}
+.lv-plan{padding:6px 8px;font-size:12px;line-height:1.45}.lv-plan b.big{font:700 22px var(--disp);display:block}
+.lv-plan .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+.lv-plan .grid3 div{background:var(--well);border:1px solid var(--line);border-radius:4px;padding:3px 6px;font-size:10px;color:var(--ink-3)}
+.lv-plan .grid3 b{display:block;font:700 14px var(--disp);color:var(--ink)}
+.lv-pl svg{display:block;width:100%;height:120px}
+@media (max-width:1100px){.lv-grid{grid-template-columns:1fr}}
+/* Review section (extends the existing Review page; nothing removed) */
+.rv2{margin-bottom:18px}.rv2 h2{font:700 13px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:12px 0 6px}
+.rv2 .lv-pn{margin-bottom:8px}.rv2 .scroll{overflow:auto;max-height:340px}
+.lv-light{font:700 10px var(--sans);padding:1px 6px;border-radius:3px;border:1px solid var(--line)}
+.lv-light.INSIDE{color:var(--up);border-color:var(--up)}.lv-light.WATCH,.lv-light.OUTSIDE{color:var(--warn);border-color:var(--warn)}
+.lv-light.TOOEARLY,.lv-light.NORANGE{color:var(--ink-3)}
+.cls{font:700 10px var(--sans);padding:1px 6px;border-radius:3px;border:1px solid var(--line)}
+.cls.EXECUTION_ERROR{color:var(--down);border-color:var(--down)}.cls.OUTSIDE_TESTED_RANGE{color:var(--warn);border-color:var(--warn)}
+.cls.BAD_LUCK{color:var(--info);border-color:var(--info)}.cls.NEEDS_RANGE{color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -722,16 +779,17 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
       <button type="button" data-t="SPY" aria-pressed="true">SPY</button><button type="button" data-t="QQQ" aria-pressed="false">QQQ</button><button type="button" class="other" id="otherPill" hidden aria-pressed="true"></button>
     </div>
     <nav aria-label="Views">
-      <a href="#rules" aria-current="page" data-v="rules" title="Your 4 tested rules: paper trades toward 40 each, P/L, open trades, and what the backtest expects">4 Rules</a>
-      <a href="#today" data-v="today" title="Today: desk P/L, open positions, decisions, errors and health, then every v4 book and ledger (this was the Research page)">Today</a>
-      <a href="#trade" data-v="trade" title="Your trades, the chart and Chart's guidance">My trades</a>
-      <a href="#news" data-v="news" title="Key market news, one card per story">News<span class="badge" id="newsBadge" hidden></span></a>
-      <a href="#markets" data-v="markets" title="Any ticker: live chart, setups board, news and earnings">Markets</a>
-      <a href="#scan" data-v="scan" title="Stocks in play and live movers">Scanner</a>
+      <a href="#live" aria-current="page" data-v="live" title="Live desk: SPY chart with the noise band, options ladder, time and sales, paper P/L, positions, news, alerts">Live</a>
+      <a href="#rules" data-v="rules" title="Your 4 tested rules: paper trades toward 40 each, P/L, open trades, and what the backtest expects">4 Rules</a>
+      <a href="#review" data-v="review" title="Every paper trade labeled by code, the nightly loss sort and the live-vs-backtest scorecard">Review</a>
+      <a href="#research" data-v="research" title="Research notes, data sources, alert settings and the Schwab login">Research</a>
       <a href="#journal" data-v="journal">Journal<span class="badge" id="jBadge" hidden title="Trades waiting for a review"></span></a>
       <details class="navmore" id="navMore"><summary>More</summary><div class="navmenu">
-        <a href="#review" data-v="review">Review</a>
-        <a href="#research" data-v="research" title="Research notes, data sources, alert settings and the Schwab login">Research</a>
+        <a href="#today" data-v="today" title="Today: desk P/L, open positions, decisions, errors and health, then every v4 book and ledger (this was the Research page)">Today</a>
+        <a href="#trade" data-v="trade" title="Your trades, the chart and Chart's guidance">My trades</a>
+        <a href="#news" data-v="news" title="Key market news, one card per story">News<span class="badge" id="newsBadge" hidden></span></a>
+        <a href="#markets" data-v="markets" title="Any ticker: live chart, setups board, news and earnings">Markets</a>
+        <a href="#scan" data-v="scan" title="Stocks in play and live movers">Scanner</a>
         <a href="#learning" data-v="learning" title="Every opportunity the desk evaluated, why it entered or skipped, shadow outcomes and the hypotheses under test">Learning</a>
         <a href="#paper" data-v="paper" title="The retired v3 main paper ledger, its history, and the paper pause and kill switch">v3 Paper</a>
       </div></details>
@@ -756,8 +814,41 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
   <main id="main">
     <div class="banner" id="banner" role="alert"><span class="dot"></span><span id="bannerText">Disconnected from the desk server. Showing the last known state while it reconnects.</span></div>
 
+    <!-- LIVE (mockup v4, approved by Nick 2026-12-04): dense three-column desk. Every number comes from the desk's own endpoints;
+         where a source has no data the panel says so. No MACD or EMA anywhere on this page: verdicts come only from tested rules. -->
+    <section class="view" id="v-live" aria-label="Live">
+     <div class="lv-grid">
+      <div class="lv-col">
+        <div class="lv-pn"><h3>Watchlist <span id="lvWlSrc">quotes</span></h3><div id="lvWl"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>Scanner: stocks in play <span id="lvScanSt">live movers</span></h3><div id="lvScan"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>The 4 rules <span>paper, forward trades of 40</span></h3><div id="lvRules"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>Time &amp; sales: <b id="lvTapeSym">SPY</b> <span id="lvTapeSrc">last prints</span></h3><div id="lvTape"><div class="lv-empty">Loading…</div></div></div>
+      </div>
+      <div class="lv-col">
+        <div class="lv-pn">
+          <h3><span id="lvSym" style="font:700 11px var(--disp);color:var(--ink-2)">SPY CHART</span><span class="feedchip closed" id="lvChip">—</span></h3>
+          <div class="lv-chartbar"><div class="seg" id="lvTf" role="group" aria-label="Candle size"><button type="button" data-tf="1" aria-pressed="false">1m</button><button type="button" data-tf="2" aria-pressed="true">2m</button><button type="button" data-tf="5" aria-pressed="false">5m</button><button type="button" data-tf="10" aria-pressed="false">10m</button></div>
+            <span class="m" id="lvStat" style="font-size:10.5px;color:var(--ink-3)"></span><span class="lv-px" id="lvPx"></span></div>
+          <div id="lvChartWrap"><div class="lgd" id="lvLgd"></div><div id="lvChart"></div><button type="button" class="ibtn" id="lvGoLive" hidden>Latest</button></div>
+          <div class="lv-bandnote" id="lvBandNote"></div>
+        </div>
+        <div class="lv-pn"><h3>Options ladder: <b id="lvLadSym">SPY</b> <span id="lvLadSub">calls | strike | puts</span></h3><div id="lvLadder"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn lv-pl"><h3>Intraday P/L, paper <span id="lvPlSub"></span></h3><div id="lvPl"><div class="lv-empty">Loading…</div></div></div>
+      </div>
+      <div class="lv-col">
+        <div class="lv-pn"><h3>Plan <span>noise band, from the traded rule</span></h3><div class="lv-plan" id="lvPlan"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>Open positions <span>paper account</span></h3><div class="lv-eq" id="lvEq"></div><div id="lvPos"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>Live news <span>desk feed</span></h3><div class="lv-news" id="lvNews"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>Alerts <span>newest first</span></h3><div class="lv-alerts" id="lvAlerts"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn"><h3>Chat with Chart <span>tested rules only</span></h3><div class="lv-chat" id="lvChat"><div class="lv-empty" style="padding:0">Ask about a rule, a number or a trade. Verdicts here come only from tested rules.</div></div>
+          <form class="lv-chatform" id="lvChatForm"><input id="lvChatIn" autocomplete="off" placeholder="Message Chart…" aria-label="Message Chart"><button type="submit">Ask</button></form></div>
+        <div class="lv-pn"><h3>Today's plan <span>from the desk</span></h3><div id="lvToday"><div class="lv-empty">Loading…</div></div></div>
+      </div>
+     </div>
+    </section>
+
     <!-- 4 RULES (2026-11-17): the four rules that passed their sealed backtests, tracked like the v3 paper page -->
-    <section class="view page rules" id="v-rules" aria-label="4 Rules">
+    <section class="view page rules" id="v-rules" hidden aria-label="4 Rules">
       <h1>Your 4 rules <span class="chip paper">PAPER</span></h1>
       <p class="lead">The four rules that passed their out-of-sample backtests. Nothing else trades on the desk.</p>
       <p class="frsum" id="frSum">Loading…</p>
@@ -1065,6 +1156,18 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
     <!-- REVIEW -->
     <section class="view page" id="v-review" hidden aria-label="Review">
       <h1>Review</h1>
+      <div class="rv2" id="rv2">
+        <p class="lead" style="margin-bottom:6px">One row per paper trade, labeled by code (never by AI). The loss sort tells a bad rule from bad luck from a desk mistake. The older “You”, “Paper engine” and “Lessons” boxes are below.</p>
+        <h2>Scorecard: live vs backtest <span class="chip paper">PAPER</span></h2>
+        <div class="lv-pn"><div class="scroll" id="rv2Score"><div class="lv-empty">Loading…</div></div></div>
+        <h2>Loss sort <small id="rv2Counts" style="font:500 11px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink-3)"></small></h2>
+        <div class="lv-pn"><div class="lv-empty" id="rv2Rules">Every losing trade gets one class, in this order: EXECUTION_ERROR (the desk broke its own rule), OUTSIDE_TESTED_RANGE (an entry sat outside what the backtest saw), BAD_LUCK (clean and in range). NEEDS_RANGE means the rule's tested range is not loaded yet, so the sort is not guessed.</div></div>
+        <h2>Trade journal</h2>
+        <div class="lv-pn"><div class="scroll" id="rv2Journal"><div class="lv-empty">Loading…</div></div></div>
+        <div class="lv-pn" id="rv2Detail" hidden></div>
+        <h2>Labels for the meta-label tool (M1)</h2>
+        <div class="lv-pn"><div class="lv-empty" id="rv2Labels">Loading…</div></div>
+      </div>
       <div class="grid2">
         <div class="box"><div class="ph"><h2>You<span class="chip live">LIVE</span><small>last 30 days</small></h2></div><div class="bd" id="rvReal"></div></div>
         <div class="box"><div class="ph"><h2>Paper engine<span class="chip paper">PAPER</span><small>last 30 days</small></h2></div><div class="bd" id="rvPaper"></div></div>
@@ -1203,6 +1306,8 @@ function makeChart(o){
   // o: {root, lgd, live, tfSeg, srcSeg?, ext?, stat?, chip, sym, view, tfs, keys:{tf,ext}, tz:()=>IANA zone, tv?}
   const L = window.LightweightCharts;
   const $o = id => id ? document.getElementById(id) : null;
+  const NOOP = {setData(){}, update(){}, applyOptions(){}};      // o.plain: no EMA/MACD series (the Live page shows only tested-rule numbers)
+  let bU = null, bL = null, trigMk = [];
   let chart = null, cs, vol, vw, e9, e21, hist, mac, sig, mk, lines = [], last = null, fitKey = "", timer = null, tvDrawn = "";
   let tf = +store.get(o.keys.tf, 2), src = o.srcSeg ? store.get("chartSrc", "auto") : "desk", ext = o.ext ? store.get(o.keys.ext, "0") === "1" : false;
   if (!o.tfs.includes(tf)) tf = 2;
@@ -1240,9 +1345,15 @@ function makeChart(o){
     cs = chart.addSeries(L.CandlestickSeries, {upColor:cc.up, downColor:cc.down, borderVisible:false, wickUpColor:cc.up, wickDownColor:cc.down});
     vol = chart.addSeries(L.HistogramSeries, {priceFormat:{type:"volume"}, priceScaleId:"vol", lastValueVisible:false, priceLineVisible:false});
     chart.priceScale("vol").applyOptions({scaleMargins:{top:.88, bottom:0}});
-    vw = line(cc.vwap, 2); e9 = line(cc.e9); e21 = line(cc.e21);
-    hist = chart.addSeries(L.HistogramSeries, {priceLineVisible:false, lastValueVisible:false}, 1);
-    mac = line(cc.macd, 1, 1); sig = line(cc.sig, 1, 1);
+    vw = line(cc.vwap, 2);
+    if (o.plain){ e9 = e21 = hist = mac = sig = NOOP; }
+    else {
+      e9 = line(cc.e9); e21 = line(cc.e21);
+      hist = chart.addSeries(L.HistogramSeries, {priceLineVisible:false, lastValueVisible:false}, 1);
+      mac = line(cc.macd, 1, 1); sig = line(cc.sig, 1, 1);
+    }
+    if (o.bands){ const st = {color:tok("--violet") || cc.orb2, lineWidth:2, priceLineVisible:false, lastValueVisible:true, crosshairMarkerVisible:false, lineType:L.LineType.WithSteps};
+      bU = chart.addSeries(L.LineSeries, Object.assign({title:"band up"}, st)); bL = chart.addSeries(L.LineSeries, Object.assign({title:"band low"}, st)); }
     const pn = chart.panes(); if (pn[1]) { pn[0].setStretchFactor(4); pn[1].setStretchFactor(1); }
     mk = L.createSeriesMarkers(cs, []);
     chart.subscribeCrosshairMove(p => legend(p && p.time ? p.time : null));
@@ -1259,8 +1370,9 @@ function makeChart(o){
     const at = a => { const r = a.find(x => x.time === c.time); return r ? r.value.toFixed(2) : "—"; };
     const tag = c.provisional ? " provisional, no volume" : c.final ? "" : " forming";
     $o(o.lgd).innerHTML = `<span><b>${tfmt(c.time)}</b>${tag}${c.ext ? " ext" : ""}</span><span>O <b>${c.open.toFixed(2)}</b> H <b>${c.high.toFixed(2)}</b> L <b>${c.low.toFixed(2)}</b> C <b>${c.close.toFixed(2)}</b></span>`
-      + `<span class="vw">VWAP ${at(last.vwap)}</span><span class="e9">EMA 9 ${at(last.ema9)}</span><span class="e21">EMA 21 ${at(last.ema21)}</span>`
-      + (tf === 2 ? "" : `<span>MACD on ${tf}m, for reading</span>`);
+      + `<span class="vw">VWAP ${at(last.vwap)}</span>`
+      + (o.plain ? "" : `<span class="e9">EMA 9 ${at(last.ema9)}</span><span class="e21">EMA 21 ${at(last.ema21)}</span>`)
+      + (o.plain || tf === 2 ? "" : `<span>MACD on ${tf}m, for reading</span>`);
   }
   function msg(text){ const root = $o(o.root); let m = root.querySelector(".chartmsg"); if (!text){ if (m) m.remove(); return; } if (!m){ m = document.createElement("div"); m.className = "chartmsg"; root.appendChild(m); } m.textContent = text; }
   function priceLines(d){
@@ -1280,6 +1392,26 @@ function makeChart(o){
       .forEach(x => add(x.plan.stop_px, cc.down, 2, (x.ledger === "real" ? "your" : "paper") + " stop", true));
     if (ex && ex.stop_px != null && p.ticker === ticker) add(ex.stop_px, cc.down, 0, "plan stop", true);
     if (ex && ex.t1_level != null && p.ticker === ticker) add(ex.t1_level, cc.up, 0, "T1 " + (ex.t1_name || ""));
+  }
+  const setMk = arr => mk.setMarkers((arr || []).concat(trigMk).sort((a, b) => a.time - b.time));
+  // o.bands() -> {points:[{t,upper,lower}], triggers:[{t,actions,check,price}]} for THIS ticker, or null: the traded rule's own band numbers
+  function drawBands(){
+    if (!bU) return;
+    const b = o.bands && ticker === "SPY" ? o.bands() : null, pts = b && b.points ? b.points : [];
+    const secs = iso => Math.floor(Date.parse(iso) / 1000);
+    const up = [], lo = [];
+    pts.forEach(p => { const t = secs(p.t); if (!isNaN(t)){ up.push({time:t, value:p.upper}); lo.push({time:t, value:p.lower}); } });
+    if (pts.length){ const end = secs(pts[pts.length - 1].t) + 1800; up.push({time:end, value:pts[pts.length - 1].upper}); lo.push({time:end, value:pts[pts.length - 1].lower}); }
+    bU.setData(up); bL.setData(lo);
+    trigMk = [];
+    const cs0 = last && last.candles || [];
+    ((b && b.triggers) || []).forEach(g => {
+      const t = secs(g.t), c = cs0.filter(x => x.time <= t).pop(); if (!c) return;
+      const buy = /buy|long/i.test((g.actions || []).join(" ")), sell = /sell|short|exit|flat/i.test((g.actions || []).join(" "));
+      trigMk.push({time:c.time, position: buy && !sell ? "belowBar" : "aboveBar", color: tok("--warn") || "#FFB547", shape: buy && !sell ? "arrowUp" : "arrowDown",
+                   text: `${g.check} check: ${(g.actions || []).join(" + ")}`});
+    });
+    setMk(last && last.markers || []);
   }
   const candleStyle = c => c.provisional ? Object.assign({}, c, {color:cc.form, wickColor:cc.formw, borderColor:cc.formw})
     : c.final ? (c.ext ? Object.assign({}, c, {color: rgbaOf(c.close >= c.open ? cc.up : cc.down, .45)}) : c)
@@ -1314,14 +1446,14 @@ function makeChart(o){
       last = d; lastFull = Date.now(); failN = 0; failUntil = 0;
       status(d);
       if (!d.candles.length){
-        [cs, vol, vw, e9, e21, hist, mac, sig].forEach(x => x.setData([])); mk.setMarkers([]); lines.forEach(l => cs.removePriceLine(l)); lines = [];
+        [cs, vol, vw, e9, e21, hist, mac, sig].forEach(x => x.setData([])); setMk([]); lines.forEach(l => cs.removePriceLine(l)); lines = [];
         msg(d.error ? `${d.error}` : "No candles yet for this view."); legend(null); return; }
       msg("");
       cs.setData(d.candles.map(candleStyle));
       vol.setData(d.volume); vw.setData(d.vwap); e9.setData(d.ema9); e21.setData(d.ema21);
       hist.setData(d.hist); mac.setData(d.macd); sig.setData(d.signal);
-      mk.setMarkers(d.markers || []);
-      priceLines(d); legend(null);
+      setMk(d.markers || []);
+      priceLines(d); legend(null); drawBands();
       if (fitKey !== k){ fitKey = k; const n = d.candles.length; chart.timeScale().setVisibleLogicalRange({from: Math.max(0, n - (tf === 1 ? 150 : tf === 2 ? 120 : 90)), to: n + 3}); }
     }catch(e){ if (e.name !== "AbortError") fail(e); }
   }
@@ -1348,7 +1480,7 @@ function makeChart(o){
       const merge = (a, b) => a.filter(x => x.time < since).concat(b);
       ["candles","volume","vwap","ema9","ema21","macd","signal","hist"].forEach(f => last[f] = merge(last[f], d[f]));
       last.status = d.status; last.notes = d.notes; last.levels = d.levels.length ? d.levels : last.levels;
-      if (d.markers && d.markers.length) { last.markers = merge(last.markers, d.markers); mk.setMarkers(last.markers); }
+      if (d.markers && d.markers.length) { last.markers = merge(last.markers, d.markers); setMk(last.markers); }
       status(last); legend(null);
     }catch(e){ if (e.name === "AbortError") return; if (e.transport || e.status) { fail(e); return; } load(); }   // a bar the chart can't take: redraw
     finally{ tailBusy = false; }
@@ -1379,7 +1511,7 @@ function makeChart(o){
     if (u === "tv"){ $o(o.live).hidden = true; const k = ticker + tf; if (tvDrawn !== k){ tvDrawn = k; drawTV(); } }
     else { if (tvDrawn){ tvDrawn = ""; $o(o.tv).innerHTML = ""; doLoad = true; } if (!L) msg("The desk chart script didn’t load. Switch to TradingView."); if (doLoad || !last) load(doLoad); }
   }
-  function reset(){ last = null; fitKey = ""; if (chart) { [cs, vol, vw, e9, e21, hist, mac, sig].forEach(x => x.setData([])); mk.setMarkers([]); lines.forEach(l => cs.removePriceLine(l)); lines = []; } msg("Loading " + ticker + "…"); if (o.stat) $o(o.stat).innerHTML = ""; }
+  function reset(){ last = null; fitKey = ""; if (chart) { [cs, vol, vw, e9, e21, hist, mac, sig].forEach(x => x.setData([])); setMk([]); lines.forEach(l => cs.removePriceLine(l)); lines = []; } msg("Loading " + ticker + "…"); if (o.stat) $o(o.stat).innerHTML = ""; }
   const isVisible = () => !document.hidden && !$o(o.view).hidden;
   $$(`#${o.tfSeg} button`).forEach(b => b.onclick = () => { tf = +b.dataset.tf; store.set(o.keys.tf, tf); $o(o.sym).innerHTML = esc(ticker) + ` <span>${tf}m</span>`; reset(); apply(); });
   if (o.ext) $o(o.ext).onclick = () => { ext = !ext; store.set(o.keys.ext, ext ? "1" : "0"); reset(); apply(); };
@@ -1389,6 +1521,7 @@ function makeChart(o){
     focus(t, levels){ focusFor = t; focusLv = levels || []; if (t === ticker && last) priceLines(last); },
     tick(){ apply(false); if (last) priceLines(last); },
     lastPx(){ return last && last.ticker === ticker && last.candles.length ? last.candles[last.candles.length - 1].close : null; },
+    bands(){ drawBands(); },
     redraw(){ if (chart) chart.applyOptions({timeScale:{tickMarkFormatter:tfmt}, localization:{timeFormatter:t => tfmt(t) + " " + zab()}}); if (last) load(); },
     show(){ if (!last || last.ticker !== ticker) { reset(); } apply(true); },
     start(){ if (!timer) timer = setInterval(() => { if (!isVisible() || Date.now() < failUntil) return; if (!last) { apply(true); return; }
@@ -1406,6 +1539,7 @@ function setTicker(t){
   $("#msg").placeholder = isMain(t) ? "Ask Chart, or IN 2 at 0.95…" : `Ask Chart about ${t}…`;
   $$(".wlrow").forEach(r => r.setAttribute("aria-pressed", String(r.dataset.t === t)));
   DeskChart.onTicker(); render(); if (window.Chain) Chain.onTicker();
+  if (typeof Live !== "undefined" && Live && !$("#v-live").hidden) Live.onTicker();
   if (MkChart){ $("#mkSym").innerHTML = esc(t) + ` <span>${MkChart.tf()}m</span>`; $("#mkReadT").textContent = "Desk read: " + t; MkChart.onTicker();
     if (MK.lastRow && MK.lastRow.ticker !== t) MK.lastRow = null;
     if (!$("#v-markets").hidden) { $("#mkRead").innerHTML = MK.lastRow ? "" : '<p class="m">Pick a side to get the desk’s read on this ticker.</p>'; if (MK.lastRow) drawRowRead(MK.lastRow); loadTickerSide(); } }
@@ -1494,20 +1628,20 @@ $$(".tab").forEach(b => b.onclick = () => {
 setInterval(() => { if (!$("#v-trade").hidden && !document.hidden) loadWatch(); }, 30000);
 
 /* ---------- views (the URL hash is the view) ---------- */
-const VIEWS = ["rules","today","trade","news","scan","markets","paper","journal","review","research","learning"];
-const MORE_VIEWS = ["review","research","learning","paper"];   // under "More" in the nav
+const VIEWS = ["live","rules","today","trade","news","scan","markets","paper","journal","review","research","learning"];
+const MORE_VIEWS = ["today","trade","news","markets","scan","learning","paper"];   // under "More" in the nav
 const VIEW_ALIAS = {lab: ["today", "tdBooksSec"]};     // the old Research page (#lab) is the books section of Today now
 function show(v){
   let anchor = null;
   if (VIEW_ALIAS[v]) [v, anchor] = VIEW_ALIAS[v];
-  v = VIEWS.includes(v) ? v : "rules";            // 2026-11-17: the 4 Rules tab is the landing page
+  v = VIEWS.includes(v) ? v : "live";             // 2026-12-04: the Live page (mockup v4) is the landing page; 4 Rules is one tab over
   if (show.cur !== v) { try { window.scrollTo(0, 0); } catch(e){} show.cur = v; }    // a new page starts at its top (phones scroll the window)
   $$("nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   const nm = $("#navMore"); if (nm){ nm.open = false; nm.classList.toggle("cur", MORE_VIEWS.includes(v)); }
   $$(".view").forEach(s => s.hidden = s.id !== "v-" + v);
   if (anchor === "tdBooksSec") $("#tdBooksMore").open = true;
   if (v === "news"){ newsUnread = 0; $("#newsBadge").hidden = true; }
-  ({rules:loadFour, today:() => Today.load(true), trade:() => DeskChart.show(), news:loadNews, paper:loadPaper, scan:loadScanner, markets:loadMarkets, journal:()=>loadJournal(), review:loadReview, research:loadResearch, learning:loadLearning}[v] || (()=>{}))();
+  ({live:() => Live.show(), rules:loadFour, today:() => Today.load(true), trade:() => DeskChart.show(), news:loadNews, paper:loadPaper, scan:loadScanner, markets:loadMarkets, journal:()=>loadJournal(), review:() => { loadReview(); Review2.load(); }, research:loadResearch, learning:loadLearning}[v] || (()=>{}))();
   if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView({block: "start"}); }, 60);
 }
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -1539,7 +1673,9 @@ async function poll(){
 
 /* ---------- events ---------- */
 const CHAT_KINDS = new Set(["you","desk","chart"]);
+const ALERT_LOG = [];                      // the Live page lists the latest alerts from the events the page already receives
 function addEvent(e){
+  if (e.kind === "alert") { ALERT_LOG.push(e); if (ALERT_LOG.length > 60) ALERT_LOG.shift(); }
   if (CHAT_KINDS.has(e.kind)) {
     const d = document.createElement("div"); d.className = "msg " + e.kind;
     const who = e.kind === "you" ? "You" : e.kind === "desk" ? "Desk" : "Chart";
@@ -3051,6 +3187,201 @@ async function loadReview(){
       : '<div class="empty">No lessons yet. The 4:20 PM review proposes them from the journal.</div>';
   }catch(e){ $("#rvReal").innerHTML = `<div class="d">Couldn’t load: ${esc(e.message)}</div>`; }
 }
+
+/* ---------- Live page (mockup v4): reads the desk's own endpoints, never makes a number up ---------- */
+var LiveChart = makeChart({root:"lvChart", lgd:"lvLgd", live:"lvGoLive", tfSeg:"lvTf", stat:"lvStat", chip:"lvChip", sym:"lvSym", view:"v-live",
+                           tfs:[1,2,5,10], keys:{tf:"lvtf", ext:"lvext0"}, plain:true, bands:() => Live.bandData()});
+var Live = (() => {
+  let D = null, busy = false, last = 0;
+  const f2 = v => v == null || isNaN(v) ? "—" : Number(v).toFixed(2);
+  const emp = m => `<div class="lv-empty">${esc(m)}</div>`;
+  const get = async (p, fallback) => { try { return await api(p); } catch(e){ return fallback === undefined ? {__err: e.message} : fallback; } };
+  const T = () => ticker;
+  const BAD = /\b(MACD|EMA\s?\d*)\b/i;                       // desk verdicts come only from tested rules: untested-indicator talk never shows here
+
+  function bandData(){ return D && D.bands && T() === "SPY" ? {points: D.bands.points, triggers: D.bands.triggers} : null; }
+
+  function renderWatch(j){
+    const q = (j && j.quotes) || [];
+    $("#lvWl").innerHTML = !q.length ? emp(j && j.__err ? "Couldn’t load: " + j.__err : "No tickers on the watchlist yet.")
+      : `<table><thead><tr><th>Sym</th><th>Last</th><th>Chg%</th></tr></thead><tbody>${q.map(x => `<tr class="lv-click" data-t="${esc(x.ticker)}"><td><b>${esc(x.ticker)}</b>${x.stale ? '<span class="lv-tag">stale</span>' : ""}</td><td>${f2(x.last)}</td><td class="${tone(x.chg_pct)}">${x.chg_pct != null ? pct(x.chg_pct, 2) : "—"}</td></tr>`).join("")}</tbody></table>`;
+    $$("#lvWl tr[data-t]").forEach(r => r.onclick = () => { if (r.dataset.t !== ticker) setTicker(r.dataset.t); });
+  }
+  function renderScan(d){
+    if (!d || d.__err){ $("#lvScan").innerHTML = emp("Couldn’t load the scanner" + (d ? ": " + d.__err : ".")); return; }
+    const st = d.status || {}, rows = (d.rows || []).filter(r => r.rank < 900).slice(0, 8);
+    $("#lvScanSt").textContent = st.scanned_at ? "scanned " + hhmm(st.scanned_at) : "not scanned yet";
+    $("#lvScan").innerHTML = rows.length ? `<table><thead><tr><th>Sym</th><th>Chg%</th><th>RVOL</th><th>Status</th></tr></thead><tbody>${rows.map(r =>
+        `<tr><td><b>${esc(r.ticker)}</b></td><td class="${tone(r.change_pct)}">${pct(r.change_pct)}</td><td>${r.rvol != null ? r.rvol.toFixed(1) + "x" : "—"}</td><td class="l m">${esc(String(r.status || "").slice(0, 28))}</td></tr>`).join("")}</tbody></table>`
+      : emp(st.scanned_at ? "Nothing passed the filters today. Passing is a valid result." : "The scan runs at 9:35 ET once Schwab is connected.");
+  }
+  function renderRules(v){
+    if (!v || v.__err){ $("#lvRules").innerHTML = emp("Couldn’t load the rules" + (v ? ": " + v.__err : ".")); return; }
+    const rows = (v.rules || []).concat(v.noise ? [Object.assign({name: "noise (0DTE, reference)", needed: v.needed}, v.noise)] : []);
+    $("#lvRules").innerHTML = `<table><thead><tr><th>Rule</th><th>State</th><th>Fwd</th></tr></thead><tbody>${rows.map(c => {
+      const o = (c.open || [])[0], state = o ? (o.desc || "open") : "waiting";
+      return `<tr><td class="l"><b>${esc(c.ledger || c.name)}</b></td><td class="${o ? "u" : "m"}">${esc(state)}</td><td>${c.trades ?? 0}/${c.needed || 40}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  function renderTape(t){
+    if (!t || t.__err){ $("#lvTape").innerHTML = emp("Couldn’t load prints" + (t ? ": " + t.__err : ".")); return; }
+    $("#lvTapeSrc").textContent = t.source ? t.source.replace(/ \(.*/, "") : "last prints";
+    $("#lvTape").innerHTML = (t.rows || []).length ? `<table><thead><tr><th>Time</th><th>Price</th><th>Size</th><th>Tick</th></tr></thead><tbody>${t.rows.map(r =>
+        `<tr><td class="l m">${esc(new Date(r.t).toLocaleTimeString("en-GB", {timeZone:"America/New_York"}))}</td><td class="${r.dir === "up" ? "u" : r.dir === "down" ? "d" : ""}">${f2(r.p)}</td><td>${r.s}</td><td class="${r.dir === "up" ? "u" : r.dir === "down" ? "d" : "m"}">${r.dir}</td></tr>`).join("")}</tbody></table><div class="lv-bandnote">${esc(t.note || "")}</div>`
+      : emp(t.why || "No prints.");
+  }
+  function renderLadder(l){
+    $("#lvLadSym").textContent = T();
+    if (!l || l.__err || !(l.rows || []).length){ $("#lvLadder").innerHTML = emp(l && l.__err ? "Couldn’t load the chain: " + l.__err : (l && l.error) || "No option data right now."); return; }
+    $("#lvLadSub").textContent = `${l.exp || ""}${l.dte === 0 ? " (0DTE)" : l.dte != null ? " · " + l.dte + " DTE" : ""} · ${l.feed || ""}${l.executable === false ? " · not tradable data" : ""} · spot ${f2(l.spot)}`;
+    const side = (o, rev) => { const c = o ? [f2(o.bid), f2(o.ask), o.delta != null ? o.delta.toFixed(2) : "—", o.volume != null ? Number(o.volume).toLocaleString() : "—"] : ["—", "—", "—", "—"];
+      return (rev ? c : c).map(x => `<td>${x}</td>`).join(""); };
+    $("#lvLadder").innerHTML = `<table class="lv-ladder"><thead><tr><th></th><th>Bid</th><th>Ask</th><th>Delta</th><th>Vol</th><th class="k sp">Strike</th><th class="sp">Bid</th><th>Ask</th><th>Delta</th><th>Vol</th><th></th></tr></thead><tbody>${l.rows.map(r =>
+      `<tr class="${r.atm ? "atm " : ""}${(r.call && r.call.fits) ? "fit" : ""}"><td class="cl"></td>${side(r.call)}<td class="k sp">${r.strike}</td>${side(r.put).replace("<td>", '<td class="sp">')}<td class="cl m">${r.put && r.put.fits ? '<span class="u">●</span>' : ""}</td></tr>`).join("")}</tbody></table>
+      <div class="lv-bandnote">● = fits the desk's contract rules (premium, spread, delta). View only: no order path. Quotes are ${l.executable === false ? "delayed and not tradable" : "the desk's live chain"}.</div>`;
+  }
+  function renderPl(){
+    const p = D && D.pl, el = $("#lvPl");
+    if (!p || !p.points.length){ $("#lvPlSub").textContent = ""; el.innerHTML = emp("No paper trades closed today and no open marks yet. The curve steps at each close; the desk stores no tick-by-tick P/L."); return; }
+    $("#lvPlSub").innerHTML = `since 09:30 · <b class="${tone(p.total)}">${money(p.total)}</b> (closed ${money(p.realized)}${p.open != null ? ", open " + money(p.open) : ""})`;
+    const pts = p.points.map(x => [Date.parse(x.t), x.pl]), t0 = Date.parse(D.day + "T09:30:00-05:00") || pts[0][0], t1 = Math.max(pts[pts.length - 1][0], t0 + 3600e3);
+    const lo = Math.min(0, ...pts.map(x => x[1])), hi = Math.max(0, ...pts.map(x => x[1])), span = (hi - lo) || 1;
+    const X = t => 6 + (t - t0) / (t1 - t0) * 988, Y = v => 108 - (v - lo) / span * 96;
+    let d = `M${X(t0)},${Y(0)}`; let prev = 0;
+    pts.forEach(([t, v]) => { d += ` L${X(t)},${Y(prev)} L${X(t)},${Y(v)}`; prev = v; });
+    const col = p.total >= 0 ? "var(--up)" : "var(--down)";
+    el.innerHTML = `<svg viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="Intraday paper P/L"><line x1="6" x2="994" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)" stroke-dasharray="4 4" opacity=".6"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function renderEquity(){
+    const e = D && D.equity;
+    $("#lvEq").innerHTML = e ? `<div>Paper equity<b>$${Number(e.equity).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}</b></div><div>Open P/L<b class="${tone(e.open_pl)}">${money(e.open_pl)}</b></div><div>Today<b class="${tone(e.today)}">${money(e.today)}</b></div><div>Start<b>$${Number(e.start).toLocaleString()}</b></div>`
+      : `<div style="font-size:11px;color:var(--ink-3)">Paper equity: no strategy accounts yet${D && D.equity_why ? " (" + esc(D.equity_why) + ")" : ""}.</div>`;
+    $("#lvEq").title = e ? e.note : "";
+  }
+  async function renderPositions(){
+    const v4 = await get("api/v4/positions?status=OPEN", []), mine = ((S && S.positions) || []).filter(p => p.ledger === "real");
+    const rows = [];
+    (Array.isArray(v4) ? v4 : []).forEach(p => rows.push(`<tr><td class="l"><b>${esc(p.ledger)}</b> <span class="lv-tag">paper</span></td><td class="l">${esc(p.ticker)} ${esc(p.desc || "")}</td><td>${f2(p.entry_px)}</td><td class="${tone(p.mtm)}">${p.mtm != null ? money(p.mtm) : "—"}</td></tr>`));
+    mine.forEach(p => rows.push(`<tr><td class="l"><b>You</b> <span class="lv-tag">reported</span></td><td class="l">${esc(p.contract || p.ticker || "")} ×${esc(p.qty_open ?? "")}</td><td>${f2(p.fill)}</td><td class="m">—</td></tr>`));
+    $("#lvPos").innerHTML = rows.length ? `<table><thead><tr><th>Ledger</th><th>Position</th><th>Entry</th><th>P/L</th></tr></thead><tbody>${rows.join("")}</tbody></table>` : emp("No open positions. Paper or yours.");
+  }
+  async function renderNews(){
+    const n = await get("api/news?limit=40", []);
+    const rows = (typeof newsStories === "function" && Array.isArray(n) ? newsStories(n) : []).slice(0, 8);
+    $("#lvNews").innerHTML = rows.length ? rows.map(x => `<div><time>${esc((x.at || hhmm(x.ts)).slice(0, 5))}</time><span>${esc(x.headline)}${x.impact === "high" ? ' <b class="d">high</b>' : ""}</span></div>`).join("") : emp(n && n.__err ? "Couldn’t load news." : "No market-moving news yet.");
+  }
+  function renderAlerts(){
+    const a = ALERT_LOG.slice(-10).reverse();
+    $("#lvAlerts").innerHTML = a.length ? a.map(e => `<div><time class="w">${esc(hhmm(e.ts))}</time><span>${esc(String(e.text || "").split("\n")[0].slice(0, 140))}</span></div>`).join("") : emp("No alerts since the page opened. The desk sends them as they happen.");
+  }
+  function renderPlan(){
+    const el = $("#lvPlan"), b = D && D.bands;
+    if (T() !== "SPY"){ el.innerHTML = emp(`The noise band rule trades SPY only. For ${T()}, use the ladder and the chart; plans and commands are on My trades.`); return; }
+    if (!b || !b.points.length){ el.innerHTML = `<b class="big m">NO BAND</b>${esc((b && b.why) || "Waiting for the desk.")}<p class="m" style="margin-top:6px">Full plan, commands and your own trades: <a href="#trade">My trades</a>.</p>`; return; }
+    const px = LiveChart.lastPx(), now = Date.now(), nxt = b.points.find(p => Date.parse(p.t) + 60e3 > now) || b.points[b.points.length - 1];
+    const state = px == null ? "—" : px > nxt.upper ? "ABOVE" : px < nxt.lower ? "BELOW" : "INSIDE";
+    const rule = state === "ABOVE" ? "above the upper band: long if a check closes here" : state === "BELOW" ? "below the lower band: short if a check closes here" : "inside the band: no signal";
+    el.innerHTML = `<b class="big ${state === "INSIDE" ? "m" : "w"}">${state}</b><span>SPY ${px != null ? px.toFixed(2) : "—"}: ${esc(rule)}.</span>
+      <div class="grid3"><div>Upper band<b>${f2(nxt.upper)}</b></div><div>Lower band<b>${f2(nxt.lower)}</b></div><div>Next check<b>${esc(nxt.check)}</b></div></div>
+      <span class="m">Rule nbs_spy_ls (SPY shares, paper). Checks every 30 min on a finished bar. Open ${f2(b.open)}, prior close ${f2(b.prev_close_adj)}. Commands and your trades: <a href="#trade">My trades</a>.</span>`;
+  }
+  function renderToday(){
+    const s = D && D.schedule, se = S && S.session;
+    if (!s){ $("#lvToday").innerHTML = emp("Waiting for the desk."); return; }
+    const ev = (s.events || []).map(e => `${esc(e.time)} ${esc(e.name)}`).join(" · ") || "none listed today";
+    $("#lvToday").innerHTML = `<table><tbody><tr><td class="l">Session</td><td>${esc(se ? se.state : "—")}</td></tr><tr><td class="l">Rule checks</td><td>${esc(s.first_check)} to ${esc(s.last_check)}, every 30 min</td></tr><tr><td class="l">Flat by</td><td>${esc(s.flat)}</td></tr><tr><td class="l">Events</td><td class="w">${ev}</td></tr></tbody></table>`;
+  }
+  function bandNote(){
+    const b = D && D.bands, el = $("#lvBandNote");
+    el.textContent = T() !== "SPY" ? "Noise band lines show for SPY, the only ticker the rule trades."
+      : !b ? "" : b.points.length ? `Noise band for the rule nbs_spy_ls: upper = long trigger, lower = short trigger, redrawn at each 30-minute check. Arrows mark the checks where the rule acted${b.fills.length ? ` (paper fill ${f2(b.fills[0].px)})` : ""}.`
+      : "No noise band yet: " + (b.why || "waiting for the desk");
+  }
+  function chat(){
+    const f = $("#lvChatForm"), box = $("#lvChat");
+    f.onsubmit = async e => {
+      e.preventDefault(); const v = $("#lvChatIn").value.trim(); if (!v) return; $("#lvChatIn").value = "";
+      if (box.querySelector(".lv-empty")) box.innerHTML = "";
+      box.insertAdjacentHTML("beforeend", `<div class="you"><span>${esc(v)}</span></div>`);
+      try{
+        const r = await api("api/command", {text: v, ticker, explain: true});
+        let txt = String(r.reply || "").trim();
+        if (!txt) txt = r.coach_pending ? "Sent to Chart. The answer appears on My trades." : "Chart isn’t connected right now.";
+        if (BAD.test(txt)) txt = "That answer used an indicator that is not a tested rule, so it is not shown here. It is on My trades if you want it.";
+        box.insertAdjacentHTML("beforeend", `<div class="desk">${esc(txt)}</div>`);
+      }catch(x){ box.insertAdjacentHTML("beforeend", `<div class="desk d">Couldn’t send: ${esc(x.message)}</div>`); }
+      box.scrollTop = box.scrollHeight;
+    };
+  }
+  async function load(force){
+    if (busy || (!force && Date.now() - last < 4000)) return;
+    busy = true; last = Date.now();
+    try{
+      // every panel draws as its own data arrives: one slow source (the watchlist's cold lookups) never holds the others at "Loading…"
+      const q = encodeURIComponent(T());
+      $("#lvTapeSym").textContent = T();
+      const jobs = [
+        get("api/v4/live").then(c => { D = c && !c.__err ? c : null; LiveChart.bands(); renderPl(); renderEquity(); renderPlan(); renderToday(); bandNote(); }),
+        get("api/watchlist").then(renderWatch), get("api/scanner").then(renderScan), get("api/v4/rules").then(renderRules),
+        get(`api/v4/ladder?t=${q}`).then(renderLadder), get(`api/v4/tape?t=${q}`).then(renderTape),
+        renderPositions(), renderNews()];
+      renderAlerts();
+      await Promise.allSettled(jobs);
+    } finally { busy = false; }
+  }
+  let started = false;
+  function show(){
+    if (!started){ started = true; chat(); LiveChart.start(); setInterval(() => { if (!$("#v-live").hidden && !document.hidden) load(); }, 15000);
+      setInterval(() => { if (!$("#v-live").hidden && !document.hidden){ renderPlan(); renderAlerts(); } }, 3000); }
+    LiveChart.show(); load(true);
+  }
+  return {show, load, bandData, onTicker(){ LiveChart.onTicker(); load(true); }};
+})();
+
+/* ---------- Review section (mockup v4; spec: Ops/2026-12-04-review-tab-spec.md). Labels come from review_labels.py. ---------- */
+var Review2 = (() => {
+  let R = null;
+  const emp = m => `<div class="lv-empty">${esc(m)}</div>`;
+  const f2 = v => v == null || isNaN(v) ? "—" : Number(v).toFixed(2);
+  const rp = v => v == null ? "—" : (v * 100).toFixed(3) + "%";
+  const lightCls = l => String(l || "").replace(/\s/g, "");
+  function score(){
+    $("#rv2Score").innerHTML = `<table><thead><tr><th>Rule</th><th>Live trades</th><th>Win rate</th><th>Mean / trade</th><th>Profit factor</th><th>Worst drawdown</th><th>Backtest range (mean)</th><th>Light</th></tr></thead><tbody>${R.scorecard.map(s =>
+      `<tr><td class="l"><b>${esc(s.ledger)}</b></td><td>${s.trades}</td><td>${s.win_rate != null ? s.win_rate + "%" : "—"}</td><td class="${tone(s.mean_ret)}">${rp(s.mean_ret)}</td><td>${s.profit_factor ?? "—"}</td><td>${rp(s.max_drawdown_ret)}</td><td class="m">${s.backtest_range ? rp(s.backtest_range[0]) + " to " + rp(s.backtest_range[1]) : "not loaded"}</td><td title="${esc(s.why)}"><span class="lv-light ${lightCls(s.light)}">${esc(s.light)}</span></td></tr>`).join("")}</tbody></table>
+      <div class="lv-bandnote">A rule on WATCH or OUTSIDE is a flag for you, never an automatic stop. Under 20 live trades the numbers are shown but not judged. Returns are per $ of notional, after the desk's costs.</div>`;
+  }
+  function journal(){
+    const j = R.journal;
+    $("#rv2Journal").innerHTML = j.length ? `<table><thead><tr><th class="l">Date</th><th class="l">Ledger</th><th class="l">Ticker</th><th class="l">Side</th><th>Entry</th><th>Exit</th><th class="l">Why out</th><th>Net</th><th>R</th><th>Result</th></tr></thead><tbody>${j.map((x, i) =>
+      `<tr class="lv-click" data-i="${i}"><td class="l">${esc(x.date)}</td><td class="l">${esc(x.ledger)}</td><td class="l">${esc(x.ticker)}</td><td class="l">${esc(x.direction || "")}</td><td>${f2(x.entry_px)}</td><td>${f2(x.exit_px)}</td><td class="l m">${esc(String(x.exit_reason || "").slice(0, 30))}</td><td class="${tone(x.net_usd)}">${money(x.net_usd)}</td><td>${x.r != null ? Number(x.r).toFixed(2) : "—"}</td><td>${x.outcome === "VOID" ? '<span class="m">VOID</span>' : x.loss_class ? `<span class="cls ${x.loss_class}">${esc(x.loss_class.replace(/_/g, " "))}</span>` : esc(x.outcome)}</td></tr>`).join("")}</tbody></table>`
+      : emp("No closed paper trades yet. The journal fills itself as the rules trade; VOID trades show here but never count.");
+    $$("#rv2Journal tr[data-i]").forEach(r => r.onclick = () => detail(j[+r.dataset.i]));
+  }
+  function detail(x){
+    const el = $("#rv2Detail"); el.hidden = false;
+    const feats = Object.entries(x.features || {}).map(([k, v]) => `<tr><td class="l">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+    el.innerHTML = `<h3>${esc(x.ticker)} ${esc(x.ledger)} <span>${esc(x.trade_id)}</span></h3><div style="padding:6px 8px;font-size:12px;line-height:1.5">
+      <b>${esc(x.outcome)}</b> ${money(x.net_usd)} (fees ${money(x.fees)}), size ${esc(x.qty ?? "—")}, signal ${esc(String(x.signal_t || "").slice(11, 19))}, MFE ${f2(x.mfe)}, MAE ${f2(x.mae)}.
+      ${x.exec_flags.length ? `<br>Execution flags: <b class="d">${esc(x.exec_flags.join(", "))}</b>` : "<br>Execution: no flags the desk can derive."}
+      ${x.range_flags.length ? `<br>Outside the tested range: <b class="w">${esc(x.range_flags.join(", "))}</b>` : ""}
+      <br>Code class: <b>${esc(x.code_class || "none (not a loss)")}</b>${x.loss_class && x.loss_class !== x.code_class ? `, your override: <b>${esc(x.loss_class)}</b>` : ""}
+      <table style="max-width:320px;margin-top:6px"><thead><tr><th>Entry feature (frozen)</th><th>Value</th></tr></thead><tbody>${feats || '<tr><td class="l m" colspan="2">none stored</td></tr>'}</tbody></table>
+      <form id="rv2Note" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input name="note" maxlength="500" placeholder="Your note (kept apart from the code's label)" value="${esc(x.note || "")}" style="flex:1;min-width:200px;background:var(--field);border:1px solid var(--line);border-radius:5px;color:var(--ink);padding:4px 8px">
+        <select name="cls" style="background:var(--field);border:1px solid var(--line);border-radius:5px;color:var(--ink);padding:4px"><option value="">no override</option><option>BAD_LUCK</option><option>EXECUTION_ERROR</option><option>OUTSIDE_TESTED_RANGE</option></select>
+        <button type="submit" style="padding:4px 12px;border-radius:5px;border:1px solid var(--line-2);background:var(--brand-t);color:var(--ink);cursor:pointer">Save</button><span id="rv2NoteSt" class="m"></span></form></div>`;
+    $("#rv2Note").onsubmit = async e => { e.preventDefault(); const f = e.target;
+      try{ const r = await api("api/v4/review/note", {trade_id: x.trade_id, note: f.note.value, override_class: f.cls.value}); $("#rv2NoteSt").textContent = r.error ? r.error : "Saved as a new row."; if (!r.error) load(); }
+      catch(err){ $("#rv2NoteSt").textContent = "Couldn’t save: " + err.message; } };
+  }
+  function labels(){
+    $("#rv2Labels").innerHTML = `${R.trades} labeled trade${R.trades === 1 ? "" : "s"} in the append-only table <b>review_labels</b>: ${esc(R.schema.join(", "))}. ${R.tested_range_loaded ? "" : "<b>config/tested_range.json is not loaded</b>, so losses are sorted only into EXECUTION_ERROR or NEEDS_RANGE. "}Not derivable yet (needs data the desk does not store per trade): ${esc(R.flags_not_derivable.join(", "))}. The meta-label tool reads the newest row per trade; a correction adds a row, never edits one.`;
+  }
+  async function load(){
+    try{ R = await api("api/v4/review"); }catch(e){ $("#rv2Score").innerHTML = emp("Couldn’t load the review: " + e.message); return; }
+    score(); journal(); labels();
+    const c = R.loss_counts || {}; $("#rv2Counts").textContent = Object.keys(c).length ? Object.entries(c).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(" · ") : "no losing trades yet";
+  }
+  return {load};
+})();
 
 /* ---------- rules ---------- */
 const CATALOG = [
