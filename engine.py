@@ -178,7 +178,11 @@ def stock_cp():
 _chain_cache, _chain_mx = {}, threading.Lock()
 
 
-def option_chain(ticker, side, exp=None, n=10, max_age=12):
+LADDER_CACHE_S = 30      # 2026-12-05: was 12 s. The page polls the ladder every 15 s; chains are the most expensive Schwab calls
+
+
+def option_chain(ticker, side, exp=None, n=10, max_age=None):
+    max_age = LADDER_CACHE_S if max_age is None else max_age
     ticker, side = ticker.upper(), ("C" if side.upper().startswith("C") else "P")
     key = (ticker, side, exp, n)
     with _chain_mx:

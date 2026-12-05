@@ -28,6 +28,7 @@ import store
 VERSION = "2026-11-02.v4-chains1"
 DIR = core.HERE / "data" / "chains"
 INTERVAL_S = 60
+LOG_EVERY_MIN = 2            # 2026-12-05: one snapshot every 2 minutes (was every minute) to leave Schwab budget for the chart; 1 restores the old rate
 BAND = 0.03
 MAX_ROWS_DAY = 400_000
 MAX_DIR_MB = 4000
@@ -200,7 +201,7 @@ def step(now=None):
         _state["status"] = "waiting for live Schwab data"
         return 0
     minute = now.strftime("%Y-%m-%d %H:%M")
-    if _state["last_minute"] == minute:
+    if _state["last_minute"] == minute or now.minute % max(1, LOG_EVERY_MIN):
         return 0
     if _state["capped"].get(str(day)):
         _state["status"] = _state["capped"][str(day)]

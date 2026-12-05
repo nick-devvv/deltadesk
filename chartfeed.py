@@ -13,6 +13,7 @@ What is real and what is provisional:
     decisions use MACD on 2m: the 2m chart matches it exactly, other timeframes are for reading only.
 Times are Unix SECONDS (Lightweight Charts). `since` returns only candles/points at or after that time (live tail).
 """
+import contextlib
 import pandas as pd
 
 import core
@@ -84,7 +85,13 @@ def build(ticker, tf=2, ext=False, since=None):
             schwab_stream.focus_equity(ticker)             # stream the chart ticker; the previous one is unsubscribed
         except Exception:
             pass
-    s = engine.snapshot(ticker)
+    try:
+        import schwab
+        prio = schwab.priority("chart")                    # the candles on screen go ahead of chains, scanner quotes and research
+    except Exception:
+        prio = contextlib.nullcontext()
+    with prio:
+        s = engine.snapshot(ticker)
     v3 = s.get("v3") or {}
     m1 = s.get("m1")
     sess = core.session_info()["state"]
@@ -93,7 +100,9 @@ def build(ticker, tf=2, ext=False, since=None):
            "levels": [], "markers": [], "decision": None, "session": sess, "macd_tf": tf, "notes": []}
     if m1 is None or not len(m1):
         err = (s.get("meta") or {}).get("error", "no bars")
-        if marketdata.executable() and marketdata.quote(ticker) is None:
+        with prio:
+            no_quote = marketdata.executable() and marketdata.quote(ticker) is None
+        if no_quote:
             err = f"Schwab has no data for {ticker}. Check the symbol (it may be delisted, an index, or not supported)."
         out["error"] = err
         out["status"] = feed_status(ticker, s.get("meta"), None, sess, 0)

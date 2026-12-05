@@ -262,8 +262,14 @@ STATS = {"calls": 0, "waited_s": 0.0, "http_errors": 0}
 # v3.5: the budget is shared, but research can't take all of it. Calls made while protecting open trades ("risk")
 # may use the full budget; normal calls up to 90%; research calls (history pulls, contract-lab chains) up to 70%.
 # So a busy lab can never leave an open position waiting for a quote.
-PRIORITY_SHARE = {"risk": 1.0, "normal": 0.9, "research": 0.7}
-PRIORITY_STATS = {"risk": 0, "normal": 0, "research": 0, "research_waits": 0}
+# 2026-12-05: a "chart" level (the candles the page is drawing) sits between risk and normal, and the limiter now keeps an ORDER:
+# while a higher level has a caller waiting, a lower level does not take a freed slot. Before, every waiter slept and the first to
+# wake won, so a chart request could sit behind chains and scanner quotes. Waiting time is now measured, not estimated.
+PRIORITY_SHARE = {"risk": 1.0, "chart": 0.95, "normal": 0.9, "research": 0.7}
+PRIORITY_ORDER = ("risk", "chart", "normal", "research")          # first = served first
+PRIORITY_STATS = {"risk": 0, "chart": 0, "normal": 0, "research": 0, "research_waits": 0}
+WAITED_BY_PRIORITY = {k: 0.0 for k in PRIORITY_ORDER}              # seconds callers really spent waiting, by level
+_waiting = {k: 0 for k in PRIORITY_ORDER}
 _prio = threading.local()
 
 
@@ -289,23 +295,50 @@ def current_priority():
 
 def _throttle():
     lvl = current_priority()
+    rank = PRIORITY_ORDER.index(lvl)
     cap = max(1, int(RATE_PER_MIN * PRIORITY_SHARE[lvl]))
-    while True:
+    t0 = time.time()
+    registered = False
+    try:
+        while True:
+            with _rate_lock:
+                now = time.time()
+                while _calls and now - _calls[0] > 60:
+                    _calls.pop(0)
+                higher_waiting = any(_waiting[l] for l in PRIORITY_ORDER[:rank])
+                if len(_calls) < cap and not higher_waiting:
+                    _calls.append(now)
+                    STATS["calls"] += 1
+                    PRIORITY_STATS[lvl] += 1
+                    return
+                if not registered:
+                    _waiting[lvl] += 1
+                    registered = True
+                    if lvl == "research":
+                        PRIORITY_STATS["research_waits"] += 1
+                if len(_calls) >= cap:
+                    k = len(_calls) - cap                  # wait until enough old calls age out for THIS level
+                    nap = min(60 - (now - _calls[k]) + 0.05, 5)
+                else:
+                    nap = 0.05                             # a slot is free but a higher level is next in line
+            time.sleep(nap)
+    finally:
         with _rate_lock:
-            now = time.time()
-            while _calls and now - _calls[0] > 60:
-                _calls.pop(0)
-            if len(_calls) < cap:
-                _calls.append(now)
-                STATS["calls"] += 1
-                PRIORITY_STATS[lvl] += 1
-                return
-            k = len(_calls) - cap                      # wait until enough old calls age out for THIS level
-            wait = 60 - (now - _calls[k]) + 0.05
-        if lvl == "research":
-            PRIORITY_STATS["research_waits"] += 1
-        STATS["waited_s"] += wait
-        time.sleep(min(wait, 5))
+            if registered:
+                _waiting[lvl] -= 1
+            waited = max(0.0, time.time() - t0)
+            if waited > 0.001:
+                STATS["waited_s"] += waited
+                WAITED_BY_PRIORITY[lvl] += waited
+
+
+def budget_stats():
+    """What the shared budget was spent on: calls and measured waiting by level, calls by endpoint and level."""
+    with _rate_lock:
+        return {"per_min_cap": RATE_PER_MIN, "calls": STATS["calls"], "waited_s": round(STATS["waited_s"], 1),
+                "by_priority": dict(PRIORITY_STATS), "waited_by_priority_s": {k: round(v, 1) for k, v in WAITED_BY_PRIORITY.items()},
+                "by_endpoint": {k: dict(v) for k, v in (STATS.get("by_endpoint") or {}).items()},
+                "http_errors": STATS["http_errors"], "errors_by_path": dict(STATS.get("errors_by_path") or {})}
 
 
 def _get(path, params):
@@ -315,6 +348,8 @@ def _get(path, params):
     if not tok:
         return None, "Schwab not connected"
     _throttle()
+    ep = STATS.setdefault("by_endpoint", {}).setdefault(path.split("?")[0].rsplit("/", 1)[-1][:24], {})   # pricehistory, quotes, chains, movers
+    ep[current_priority()] = ep.get(current_priority(), 0) + 1
     url = API + path + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "Accept": "application/json"})
     try:
