@@ -231,7 +231,7 @@ def _arrays(n=61, m=40, seed=1):
 
 
 def _model(names):
-    from sklearn.ensemble import HistGradientBoostingRegressor
+    HistGradientBoostingRegressor = pytest.importorskip("sklearn.ensemble").HistGradientBoostingRegressor  # sklearn lives on the research Mac, not the desk server
     import t95_picks as P
     rng = np.random.default_rng(0)
     X = rng.random((600, len(names))).astype(np.float32)
