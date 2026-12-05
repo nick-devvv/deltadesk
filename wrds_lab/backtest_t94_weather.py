@@ -1,7 +1,7 @@
 """T94: stop-loss, time and information exits on T93's Kalshi weather fills (variants A1-A5), vs hold to settlement.
 
 Pre-registration: TradingVault/Research/2026-12-04-t94-prereg.md (+ numbering correction + addendum A5), all written
-before T93 or any T94 variant was scored. Trials: A1 125, A2 126, A3 127, A4 128, A5 129; Bonferroni uses 129.
+before T93 or any T94 variant was scored. Trials: A1 125, A2 126, A3 127, A4 128, A5 129, A5b 130; Bonferroni uses 130.
 Bets: T93's filled bets, rebuilt here with T93's exact rules (evening and morning entries pooled, clustered by event);
 the research count must equal T93's saved research bets. The held side's trade prices after our fill drive the exits.
   A1  exit at the first later trade with the held side's price <= P - 0.15
@@ -12,6 +12,8 @@ the research count must equal T93's saved research bets. The held side's trade p
       rounded to a whole degree. At the first new reading or run after our fill at which E says our side loses: rest a
       sell at the held side's last trade price; filled if a trade prints above it within 30 min (maker fee only on
       fee-bearing series), else sell at the next trade (taker). No station or no data: hold (counted).
+  A5b amendment (written after A1-A4 were scored, before any A5 result): same as A5, station taken from the series,
+      because pre-2026-10 rules name the city, not the CLI code.
 Exit costs: taker = trade price - 1 cent spread - taker fee ceil_cent(0.07 x C x p x (1-p)) / C; 2x = 2 cents, 2x fee.
 Random exits: each bet sold at a uniformly random later trade before close, taker exit costs, 1,000 draws.
 Usage: python3 wrds_lab/backtest_t94_weather.py          research
@@ -33,11 +35,17 @@ import pull_t94_iem as iem  # noqa: E402
 
 WIN = os.environ.get("T94_WINDOW", "research")
 OUT = os.path.expanduser("~/trading/data/t94")
-TAKER, SPREAD, N_RAND, SEED, TRIALS = 0.07, 0.01, 1000, 94, 129
+TAKER, SPREAD, N_RAND, SEED, TRIALS = 0.07, 0.01, 1000, 94, 130
 H, MIN = 3_600_000_000_000, 60_000_000_000
 REST, MOS_LAG, OBS_LAG = 30 * MIN, 5 * H, 10 * MIN
 VARIANTS = {"A1_minus_15c": 125, "A2_minus_30c": 126, "A3_half_of_entry": 127, "A4_close_minus_2h": 128,
-            "A5_information_stop": 129}
+            "A5_information_stop": 129, "A5b_info_stop_series_station": 130}
+# Amendment A5b: each series names one fixed location in its rules; its station = the CLI code its newer rules use
+SERIES_STATION = {"KXHIGHAUS": "AUS", "KXHIGHCHI": "MDW", "KXHIGHDEN": "DEN", "KXHIGHLAX": "LAX", "KXHIGHMIA": "MIA",
+                  "KXHIGHNY": "NYC", "KXHIGHPHIL": "PHL", "KXHIGHTATL": "ATL", "KXHIGHTBOS": "BOS", "KXHIGHTDAL": "DFW",
+                  "KXHIGHTDC": "DCA", "KXHIGHTEWR": "EWR", "KXHIGHTHOU": "HOU", "KXHIGHHOU": "HOU", "KXHIGHTLV": "LAS",
+                  "KXHIGHTMIN": "MSP", "KXHIGHTNOLA": "MSY", "KXHIGHTOKC": "OKC", "KXHIGHTPHX": "PHX", "KXHIGHTSAN": "SAN",
+                  "KXHIGHTSATX": "SAT", "KXHIGHTSDF": "SDF", "KXHIGHTSEA": "SEA", "KXHIGHTSFO": "SFO", "KXHIGHTTTN": "TTN"}
 LST = {"AUS": -6, "MDW": -6, "DEN": -7, "LAX": -8, "MIA": -5, "NYC": -5, "PHL": -5, "ATL": -5, "BOS": -5, "DFW": -6,
        "DCA": -5, "EWR": -5, "HOU": -6, "LAS": -8, "MSP": -6, "MSY": -6, "OKC": -6, "PHX": -7, "SAN": -8, "SAT": -6,
        "SDF": -5, "SEA": -8, "SFO": -8, "TTN": -5}
@@ -85,11 +93,11 @@ def load_weather():
         m["n_x"] = pd.to_numeric(m["n_x"], errors="coerce")
         m = m.dropna(subset=["n_x"])
         m = m[pd.to_datetime(m["ftime"]).dt.hour == 0]
-        ov = pd.to_datetime(o["valid"], utc=True).astype("int64").to_numpy()
+        ov = pd.to_datetime(o["valid"], utc=True).dt.as_unit("ns").astype("int64").to_numpy()
         oo = np.argsort(ov, kind="stable")
         W[st] = {"ov": ov[oo], "ot": o["tmpf"].astype(float).to_numpy()[oo],
-                 "mf": pd.to_datetime(m["ftime"], utc=True).astype("int64").to_numpy(),
-                 "mr": pd.to_datetime(m["runtime"], utc=True).astype("int64").to_numpy(),
+                 "mf": pd.to_datetime(m["ftime"], utc=True).dt.as_unit("ns").astype("int64").to_numpy(),
+                 "mr": pd.to_datetime(m["runtime"], utc=True).dt.as_unit("ns").astype("int64").to_numpy(),
                  "mx": m["n_x"].astype(float).to_numpy()}
     return W
 
@@ -104,10 +112,13 @@ def side_wins(e, strike_type, floor, cap):
     return None
 
 
-def info_trigger(m, d, side, fill_n, close_n, W):
-    """First update after the fill at which E(t) says our side loses: (time ns, source) or a reason it can't apply."""
-    code = re.findall(r"\((CLI[A-Z]{3})\)", m.rules_primary if isinstance(m.rules_primary, str) else "")
-    st = code[0][3:] if code else None
+def info_trigger(m, d, side, fill_n, close_n, W, station=None):
+    """First update after the fill at which E(t) says our side loses: (time ns, source) or a reason it can't apply.
+    station=None: A5 as written (CLI code in the market's rules text); A5b passes the series' station."""
+    if station is None:
+        code = re.findall(r"\((CLI[A-Z]{3})\)", m.rules_primary if isinstance(m.rules_primary, str) else "")
+        station = code[0][3:] if code else None
+    st = station
     if st not in W or st not in LST or m.strike_type not in ("between", "greater", "less"):
         return None, "no_station_or_bracket"
     w = W[st]
@@ -152,7 +163,8 @@ def main():
     keep = set(ev_close.index[:cut] if WIN == "research" else ev_close.index[cut:])
     ms = ms[ms["event_ticker"].isin(keep)]
     rng = np.random.default_rng(SEED)
-    rows, rand_sum, info = [], np.zeros(N_RAND), {"no_station_or_bracket": 0, "no_weather_data": 0, "no_trigger": 0}
+    rows, rand_sum = [], np.zeros(N_RAND)
+    info = {t: {"no_station_or_bracket": 0, "no_weather_data": 0, "no_trigger": 0} for t in ("a5", "a5b")}
     for m in ms.itertuples():
         d = t93.event_date(m.event_ticker)
         if d is None:
@@ -161,7 +173,7 @@ def main():
         if tp is None:
             continue
         ts, y, n = tp
-        tsn = ts.asi8
+        tsn = ts.as_unit("ns").asi8
         close_n = m.close_time.value
         fee_on = fees.get(m.src_series, False)
         entries = {"evening": (d - pd.Timedelta(days=1) + pd.Timedelta(hours=20)).tz_localize(t93.NY),
@@ -205,12 +217,14 @@ def main():
                 row["A4_close_minus_2h_hit"] = True
             else:
                 row["A4_close_minus_2h"], row["A4_close_minus_2h_2x"], row["A4_close_minus_2h_hit"] = hold1, hold2, False
-            u, why = info_trigger(m, d, side, int(tsn[f]), close_n, W)
-            row["A5_information_stop"], row["A5_information_stop_2x"], row["A5_information_stop_hit"] = hold1, hold2, False
-            row["a5_source"], row["a5_exit"] = why, None
-            if u is None:
-                info[why] += 1
-            else:
+            for v, stn in (("A5_information_stop", None), ("A5b_info_stop_series_station", SERIES_STATION.get(m.src_series, ""))):
+                tag = "a5" if v == "A5_information_stop" else "a5b"
+                u, why = info_trigger(m, d, side, int(tsn[f]), close_n, W, stn)
+                row[v], row[v + "_2x"], row[v + "_hit"] = hold1, hold2, False
+                row[tag + "_source"], row[tag + "_exit"] = why, None
+                if u is None:
+                    info[tag][why] += 1
+                    continue
                 k = int(np.searchsorted(tsn, u, side="right") - 1)
                 ask = float(px[max(k, f)])
                 rest = np.flatnonzero((tsn > u) & (tsn <= min(u + REST, close_n - 1)))
@@ -224,8 +238,8 @@ def main():
                         r1, r2, how = float(taker_exit(P, px[j], fee_on, 1.0)), float(taker_exit(P, px[j], fee_on, 2.0)), "taker"
                     else:
                         r1, r2, how = hold1, hold2, "no_trade_held"
-                row["A5_information_stop"], row["A5_information_stop_2x"] = float(r1), float(r2)
-                row["A5_information_stop_hit"], row["a5_exit"] = how != "no_trade_held", how
+                row[v], row[v + "_2x"] = float(r1), float(r2)
+                row[v + "_hit"], row[tag + "_exit"] = how != "no_trade_held", how
             if len(after):
                 k = rng.integers(0, len(after), size=N_RAND)
                 rand_sum += taker_exit(P, px[after[k]], fee_on, 1.0)
@@ -267,10 +281,12 @@ def main():
         res["variants"][v] = s
         if WIN == "research" and s["pass"]:
             open(os.path.join(OUT, f"research_pass_{v}.flag"), "w").write("research passed\n")
-    a5 = b["a5_exit"].value_counts().to_dict()
-    res["a5_info"] = {"not_applicable": info, "exits": a5,
-                      "trigger_source": b.loc[b["a5_exit"].notna(), "a5_source"].value_counts().to_dict(),
-                      "series_without_station": b.loc[b["a5_source"] == "no_station_or_bracket", "series"].value_counts().to_dict()}
+    for tag in ("a5", "a5b"):
+        fired = b[tag + "_exit"].notna()
+        res[tag + "_info"] = {"not_applicable": info[tag], "exits": b[tag + "_exit"].value_counts().to_dict(),
+                              "trigger_source": b.loc[fired, tag + "_source"].value_counts().to_dict(),
+                              "triggered_bets_hold_won": float(b.loc[fired, "won"].mean()) if fired.any() else None,
+                              "series_without_station": b.loc[b[tag + "_source"] == "no_station_or_bracket", "series"].value_counts().to_dict()}
     b.to_parquet(os.path.join(OUT, f"t94_{WIN}_bets.parquet"), index=False)
     json.dump(res, open(os.path.join(OUT, f"t94_{WIN}.json"), "w"), indent=1, default=str)
     print(json.dumps(res, indent=1, default=str))
