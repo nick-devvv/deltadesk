@@ -35,6 +35,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "_conn", None)
     monkeypatch.setattr(core, "EVENTS_FILE", tmp_path / "events.json")
     monkeypatch.setattr(CL, "DIR", tmp_path / "chains")
+    monkeypatch.setattr(CL, "LOG_EVERY_MIN", 1)               # these tests step minute by minute; the 2-minute default has its own test
     CL._state.update(rows_today={}, capped={}, last_minute=None, last_error=None)
     clock = fakes.Clock(WED.replace(hour=10, minute=0, second=5))
     monkeypatch.setattr(core, "now_et", clock)

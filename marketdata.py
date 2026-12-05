@@ -40,6 +40,7 @@ _deep_done = set()  # (ticker, day): deep history already requested
 _rest_at = {}      # ticker -> time.time() of the last REST bar refresh (live Schwab only: keeps the call budget)
 _prov = {}         # ticker -> provisional current-minute candle built from streamed TRADE prices (chart only, no volume)
 REST_MIN_REFRESH_S = 4
+STREAM_QUIET_REST_S = 120    # 2026-12-05: a streamed ticker with no fresh bar (a thin name) is re-checked by REST at most this often (was 30 s)
 
 
 # ---------------------------------------------------------------- provider selection
@@ -354,7 +355,7 @@ def _needs_rest(ticker, p):
         fresh = have is not None and len(have) and (now() - have.index[-1]).total_seconds() < 180
         if carried and fresh:
             return False
-        if carried and time.time() - _rest_at.get(ticker, 0) < 30:     # streamed but quiet (thin name): check now and then
+        if carried and time.time() - _rest_at.get(ticker, 0) < STREAM_QUIET_REST_S:     # streamed but quiet (thin name): check now and then
             return False
     last = _rest_at.get(ticker, 0)
     if time.time() - last < REST_MIN_REFRESH_S:

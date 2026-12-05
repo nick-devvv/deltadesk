@@ -135,7 +135,7 @@ def summary():
         pass
     try:
         import schwab
-        out["schwab_rate"] = {k: schwab.STATS.get(k) for k in ("calls", "waited_s", "http_errors")} | {"by_priority": dict(schwab.PRIORITY_STATS)}
+        out["schwab_rate"] = {k: schwab.STATS.get(k) for k in ("calls", "waited_s", "http_errors")} | {"by_priority": dict(schwab.PRIORITY_STATS), "waited_by_priority_s": {k: round(v, 1) for k, v in schwab.WAITED_BY_PRIORITY.items()}, "by_endpoint": dict(schwab.STATS.get("by_endpoint") or {})}
     except Exception:
         pass
     try:                                           # E9: scan coverage, never a claim of full-market coverage
