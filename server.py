@@ -902,6 +902,11 @@ if __name__ == "__main__":
         print("v4 SPY trend ledgers (nb_shares, paper, intraday):", "started" if nb_shares.start() else "off", flush=True)
     except Exception as e:
         print("SPY trend ledgers not started:", e, flush=True)
+    try:                                           # T90 pension rebalancing paper ledger (own SQLite file, own thread; OFF unless config/v4.json t90_pension is true)
+        import t90_pension
+        print("T90 pension ledger (t90_pension, paper, SPY vs IEF, margin account assumed):", "started" if t90_pension.start() else "off", flush=True)
+    except Exception as e:
+        print("T90 ledger not started:", e, flush=True)
     try:                                           # the post-earnings drift ledger (paper, multi-day; own thread and risk book)
         import pead_t21
         print("v4 earnings drift ledger (pead_t21, paper, held overnight):", "started" if pead_t21.start() else "off", flush=True)

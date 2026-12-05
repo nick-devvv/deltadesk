@@ -90,6 +90,28 @@ def bars_multi(tickers, start_iso, timeframe="15Min"):
     return {t: [b["c"] for b in bs] for t, bs in (j.get("bars") or {}).items()}, None
 
 
+def daily_bars(ticker, start="2016-01-01"):
+    """Daily bars, split and dividend adjusted (adjustment=all), consolidated (sip: free for data older than 15 minutes).
+    Returns (frame indexed by date with Open/Close, error). Used by t90_pension.py after the close."""
+    import pandas as pd
+    q = urllib.parse.urlencode({"timeframe": "1Day", "start": start, "adjustment": "all", "feed": "sip", "limit": 10000, "sort": "asc"})
+    j, err = _req("GET", DATA, f"/v2/stocks/{urllib.parse.quote(ticker.upper())}/bars?{q}")
+    rows = (j or {}).get("bars") or []
+    if not rows:
+        return None, err or "no bars"
+    idx = pd.DatetimeIndex(pd.to_datetime([b["t"] for b in rows], utc=True).tz_convert("America/New_York").tz_localize(None).normalize())
+    return pd.DataFrame({"Open": [b["o"] for b in rows], "Close": [b["c"] for b in rows]}, index=idx), None
+
+
+def quote_latest(ticker):
+    """Latest NBBO-ish quote from Alpaca IEX (one exchange, free): {bid, ask, t} or None."""
+    j, err = _req("GET", DATA, f"/v2/stocks/{urllib.parse.quote(ticker.upper())}/quotes/latest?feed=iex")
+    qt = (j or {}).get("quote") or {}
+    if not qt.get("bp") or not qt.get("ap"):
+        return None
+    return {"bid": float(qt["bp"]), "ask": float(qt["ap"]), "t": qt.get("t"), "src": "Alpaca IEX (one exchange)"}
+
+
 def option_quote(symbol):
     j, err = _req("GET", DATA, f"/v1beta1/options/quotes/latest?symbols={symbol}&feed=indicative")
     qd = ((j or {}).get("quotes") or {}).get(symbol)
