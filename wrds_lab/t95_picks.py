@@ -14,7 +14,7 @@ What it needs (the desk cannot get these on its own):
        Daily bars come from Alpaca (split and dividend adjusted, same adjustment as the desk's other ledgers) using the paper keys in the
        ALPACA_KEY and ALPACA_SECRET environment variables (market data only). CRSP itself lags the month end by weeks, too late for a first-open entry.
 Usage (signal on the last session of November, picks for December):
-    /Users/nickdev/firstmate/data/desk/venv/bin/python wrds_lab/t95_picks.py --signal-date 2026-11-30 --universe-csv ~/trading/data/t95/universe_2026-11.csv
+    python3 wrds_lab/t95_picks.py --signal-date 2026-11-30 --universe-csv ~/trading/data/t95/universe_2026-11.csv
     then copy config/t95_picks.json to the desk (PR text says how). Run it the evening of the last session, before the next open.
 """
 import argparse
