@@ -47,13 +47,13 @@ def main():
         d = event_date(m.event_ticker)
         if d is None:
             continue
-        tp = kd.tape(m._series, m.ticker)
+        tp = kd.tape(m.src_series, m.ticker)
         if tp is None:
             continue
         ts, y, n = tp
         entries = {"evening": (d - pd.Timedelta(days=1) + pd.Timedelta(hours=20)).tz_localize(NY).tz_convert("UTC"),
                    "morning": (d + pd.Timedelta(hours=8)).tz_localize(NY).tz_convert("UTC")}
-        fee_on = fees.get(m._series, False)
+        fee_on = fees.get(m.src_series, False)
         for name, te in entries.items():
             before = np.flatnonzero(ts <= te)
             if not len(before):
@@ -71,7 +71,7 @@ def main():
             touch = later[px[later] <= P + 1e-9]
             won = m.result == side
             k = rng.integers(0, len(px), size=N_RAND)
-            rows[name].append({"ticker": m.ticker, "event_ticker": m.event_ticker, "series": m._series, "side": side,
+            rows[name].append({"ticker": m.ticker, "event_ticker": m.event_ticker, "series": m.src_series, "side": side,
                                "close_time": m.close_time, "price": P, "won": won, "filled": bool(len(through)),
                                "touch": bool(len(touch)), "r": kd.maker_ret(P, won, fee_on),
                                "r2": kd.maker_ret(P, won, fee_on, 2.0),

@@ -45,7 +45,7 @@ def main():
     rng = np.random.default_rng(SEED)
     bets, placed = [], 0
     for m in ms.itertuples():
-        tp = kd.tape(m._series, m.ticker)
+        tp = kd.tape(m.src_series, m.ticker)
         if tp is None:
             continue
         ts, y, n = tp
@@ -62,10 +62,10 @@ def main():
         later = later[ts[later] < te - 2 * H]
         through = later[n[later] < P - 1e-9]
         touch = later[n[later] <= P + 1e-9]
-        fee_on = fees.get(m._series, False)
+        fee_on = fees.get(m.src_series, False)
         won = m.result == "no"
         k = rng.integers(0, len(n), size=N_RAND)
-        row = {"ticker": m.ticker, "event_ticker": m.event_ticker, "series": m._series, "family": family(m._series),
+        row = {"ticker": m.ticker, "event_ticker": m.event_ticker, "series": m.src_series, "family": family(m.src_series),
                "close_time": m.close_time, "price": P, "won": won, "filled": bool(len(through)), "touch": bool(len(touch)),
                "r": kd.maker_ret(P, won, fee_on), "r2": kd.maker_ret(P, won, fee_on, 2.0),
                "rand": [kd.maker_ret(float(n[j]), won, fee_on) for j in k if 0 < n[j] < 1] or [np.nan]}

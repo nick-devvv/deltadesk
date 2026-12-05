@@ -23,7 +23,7 @@ def series_markets(pred):
         s = f[:-5]
         if pred(s):
             for m in json.load(open(os.path.join(BASE, "markets", f))):
-                m["_series"] = s
+                m["src_series"] = s
                 out.append(m)
     ms = pd.DataFrame(out)
     for c in ("close_time", "open_time"):
