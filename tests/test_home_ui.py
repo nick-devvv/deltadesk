@@ -71,7 +71,7 @@ def _routes(tmp_path, monkeypatch, with_files):
             monkeypatch.setenv(k, str(tmp_path / "none"))
     import v4api
     routes = json.loads(json.dumps(U._fake_world(tmp_path), default=str))
-    for path in ("home", "research-tests", "kalshi", "m1"):
+    for path in ("home", "research-tests", "kalshi", "m1", "t95"):
         routes[f"/api/v4/{path}"] = json.loads(json.dumps(v4api.get(f"/api/v4/{path}", {}), default=str))
     return routes
 
@@ -114,6 +114,10 @@ def test_v5_pages_render_real_rows_or_honest_empty_states(tmp_path, monkeypatch,
                 assert "CANDIDATE FOR PAPER" not in pg.inner_text("#rtBody") and "T91" in pg.inner_text("#rtBody")
             else:
                 assert "not on this server" in rt
+            pg.wait_for_function("() => !document.querySelector('#t95Body').innerText.includes('Loading')", timeout=15000)
+            t95 = pg.inner_text("#t95Body")
+            assert "Candidate, paper" in t95 and "No rebalance yet" in t95 and "switched off" in t95          # honest empty state until the first rebalance
+            assert "CANDIDATE, PAPER" in pg.inner_text("#t95Box")
             pg.goto(base + "#learning")
             pg.wait_for_function("() => !document.querySelector('#m1Body').innerText.includes('Loading')", timeout=15000)
             m1 = pg.inner_text("#m1Body")
