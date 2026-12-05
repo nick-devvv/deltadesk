@@ -60,6 +60,17 @@ def get(path, q):
     if path == "/api/v4/review":            # the Review section (review_labels.py): journal, loss sort, scorecard
         import review_labels
         return review_labels.view()
+    if path in ("/api/v4/home", "/api/v4/research-tests", "/api/v4/kalshi", "/api/v4/m1"):   # mockup v5 panels (home_view.py); read only
+        import home_view
+        if path == "/api/v4/home":
+            return home_view.home()
+        if path == "/api/v4/research-tests":
+            return home_view.research_tests()
+        if path == "/api/v4/kalshi":
+            k = home_view.kalshi()
+            k["tests"] = home_view.kalshi_tests(home_view.research_tests()["rows"])
+            return k
+        return home_view.m1()
     if path == "/api/v4/chains":
         import chain_logger
         return chain_logger.status()

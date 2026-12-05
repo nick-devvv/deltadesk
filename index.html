@@ -765,6 +765,15 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
 .cls{font:700 10px var(--sans);padding:1px 6px;border-radius:3px;border:1px solid var(--line)}
 .cls.EXECUTION_ERROR{color:var(--down);border-color:var(--down)}.cls.OUTSIDE_TESTED_RANGE{color:var(--warn);border-color:var(--warn)}
 .cls.BAD_LUCK{color:var(--info);border-color:var(--info)}.cls.NEEDS_RANGE{color:var(--ink-3)}
+
+.v5t{width:100%;border-collapse:collapse;font:12px var(--sans)}.v5t th{font-weight:600;color:var(--ink-3);text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap}
+.v5t td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}.v5t td.n,.v5t th.n{text-align:right;white-space:nowrap}
+.v5cap{padding:6px 10px;color:var(--ink-3);font-size:11px}.v5e{padding:12px;color:var(--ink-3);font-size:12.5px}
+.v5w{overflow:auto;max-height:520px}.v5g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:14px}
+.v5g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.v5f{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}.v5f button{font:12px var(--sans);padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink-2);cursor:pointer}.v5f button[aria-pressed=true]{color:var(--ink);border-color:var(--brand)}
+.v5t .PASS,.v5t .CANDIDATE{color:var(--up);font-weight:700}.v5t .FAIL{color:var(--down);font-weight:700}.v5t .PRE-REGISTERED{color:var(--warn);font-weight:700}
+@media(max-width:900px){.v5g{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -779,10 +788,12 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
       <button type="button" data-t="SPY" aria-pressed="true">SPY</button><button type="button" data-t="QQQ" aria-pressed="false">QQQ</button><button type="button" class="other" id="otherPill" hidden aria-pressed="true"></button>
     </div>
     <nav aria-label="Views">
-      <a href="#live" aria-current="page" data-v="live" title="Live desk: SPY chart with the noise band, options ladder, time and sales, paper P/L, positions, news, alerts">Live</a>
+      <a href="#home" aria-current="page" data-v="home" title="Home: P/L across every book, all open positions, today's alerts, crew status">Home</a>
+      <a href="#live" data-v="live" title="Live desk: SPY chart with the noise band, options ladder, time and sales, paper P/L, positions, news, alerts">Live</a>
       <a href="#rules" data-v="rules" title="Your 4 tested rules: paper trades toward 40 each, P/L, open trades, and what the backtest expects">4 Rules</a>
       <a href="#review" data-v="review" title="Every paper trade labeled by code, the nightly loss sort and the live-vs-backtest scorecard">Review</a>
       <a href="#research" data-v="research" title="Research notes, data sources, alert settings and the Schwab login">Research</a>
+      <a href="#kalshi" data-v="kalshi" title="Kalshi prediction markets: the paper bot's fills, the markets it watches, T92 T93 T94 status (paper only, the desk places no Kalshi orders)">Kalshi</a>
       <a href="#journal" data-v="journal">Journal<span class="badge" id="jBadge" hidden title="Trades waiting for a review"></span></a>
       <details class="navmore" id="navMore"><summary>More</summary><div class="navmenu">
         <a href="#today" data-v="today" title="Today: desk P/L, open positions, decisions, errors and health, then every v4 book and ledger (this was the Research page)">Today</a>
@@ -816,7 +827,29 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
 
     <!-- LIVE (mockup v4, approved by Nick 2026-12-04): dense three-column desk. Every number comes from the desk's own endpoints;
          where a source has no data the panel says so. No MACD or EMA anywhere on this page: verdicts come only from tested rules. -->
-    <section class="view" id="v-live" aria-label="Live">
+    <section class="view page" id="v-home" aria-label="Home">
+      <h1>Home</h1>
+      <p class="lead" id="hmLabel">Every book, every open position, today's alerts and the crew. Paper only.</p>
+      <div class="v5g">
+        <div>
+          <div class="box"><div class="ph"><h2>P/L across every book<span class="chip paper">PAPER</span></h2></div><div class="bd" id="hmBooks"><div class="v5e">Loading…</div></div></div>
+          <div class="box" style="margin-top:14px"><div class="ph"><h2>Today's alerts</h2></div><div class="bd" id="hmAlerts"><div class="v5e">Loading…</div></div></div>
+          <div class="box" style="margin-top:14px"><div class="ph"><h2>Kalshi paper</h2></div><div class="bd" id="hmKalshi"><div class="v5e">Loading…</div></div></div>
+        </div>
+        <div class="box"><div class="ph"><h2>All open positions<small>stocks, options, Kalshi paper</small></h2></div><div class="bd" id="hmPos"><div class="v5e">Loading…</div></div></div>
+        <div class="box"><div class="ph"><h2>Crew status<small>what each worker is doing</small></h2></div><div class="bd" id="hmCrew"><div class="v5e">Loading…</div></div></div>
+      </div>
+    </section>
+    <section class="view page" id="v-kalshi" hidden aria-label="Kalshi">
+      <h1>Kalshi<span class="chip paper">PAPER</span></h1>
+      <p class="lead">Prediction markets, paper only. The desk places no Kalshi orders and holds no Kalshi account or key. This page only reads the audited paper bot's files and our test results.</p>
+      <div class="v5g3">
+        <div class="box"><div class="ph"><h2>Markets the paper bot watches<small>latest resting orders</small></h2></div><div class="bd" id="kaOrders"><div class="v5e">Loading…</div></div></div>
+        <div class="box"><div class="ph"><h2>Paper bot: fills</h2></div><div class="bd" id="kaFills"><div class="v5e">Loading…</div></div></div>
+        <div class="box"><div class="ph"><h2>Our Kalshi tests<small>T86, T91, T92, T93, T94</small></h2></div><div class="bd" id="kaTests"><div class="v5e">Loading…</div></div></div>
+      </div>
+    </section>
+    <section class="view" id="v-live" hidden aria-label="Live">
      <div class="lv-grid">
       <div class="lv-col">
         <div class="lv-pn"><h3>Watchlist <span id="lvWlSrc">quotes</span></h3><div id="lvWl"><div class="lv-empty">Loading…</div></div></div>
@@ -1178,6 +1211,7 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
     <!-- LEARNING (v3.5, a new tab: the existing tabs are unchanged) -->
     <section class="view page" id="v-learning" hidden aria-label="Learning">
       <h1>Learning</h1>
+      <div class="box" id="m1Box" style="margin-bottom:16px"><div class="ph"><h2>M1 meta-label: learned skip filter<span class="chip dim">RESEARCH</span><small>did skipping trades help?</small></h2></div><div class="bd" id="m1Body"><div class="v5e">Loading…</div></div></div>
       <div class="box"><div class="ph"><h2>ORB retest<span class="chip paper">PAPER</span><small>corrected ORB: break, independent candle, retest (SPY/QQQ paper research)</small></h2></div><div class="bd" id="lnOrbx"></div></div>
       <div class="box" style="margin-top:16px"><div class="ph"><h2>Opportunities today<small>repeated checks of one setup count once</small></h2><div class="r"><a class="m" id="lnExport" href="api/learning/export?what=decisions" download>Export decisions (CSV)</a></div></div><div class="bd" id="lnOpp"></div></div>
       <div class="grid2" style="margin-top:16px">
@@ -1191,6 +1225,8 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
     <section class="view page" id="v-research" hidden aria-label="Rules and research">
       <h1>Rules</h1>
       <p class="lead">The rules every plan, the paper engine and Chart use.</p>
+      <div class="box" id="rtBox" style="margin-bottom:16px"><div class="ph"><h2>Every test ever run<small id="rtSub">rule, result, trial number and verdict, read from the research ledger</small></h2></div>
+        <div class="v5f" id="rtFilter" role="group" aria-label="Filter tests"></div><div class="bd v5w" id="rtBody"><div class="v5e">Loading…</div></div></div>
       <div class="grid2">
         <div class="box"><div class="ph"><h2>Active rules</h2><div class="r"><span class="pill brand" id="polVer"></span></div></div><div class="bd" id="policy"></div></div>
         <div class="box"><div class="ph"><h2>Setups</h2></div><div class="bd" id="catalog"></div></div>
@@ -1628,20 +1664,20 @@ $$(".tab").forEach(b => b.onclick = () => {
 setInterval(() => { if (!$("#v-trade").hidden && !document.hidden) loadWatch(); }, 30000);
 
 /* ---------- views (the URL hash is the view) ---------- */
-const VIEWS = ["live","rules","today","trade","news","scan","markets","paper","journal","review","research","learning"];
+const VIEWS = ["home","live","rules","today","trade","news","scan","markets","paper","journal","review","research","learning","kalshi"];
 const MORE_VIEWS = ["today","trade","news","markets","scan","learning","paper"];   // under "More" in the nav
 const VIEW_ALIAS = {lab: ["today", "tdBooksSec"]};     // the old Research page (#lab) is the books section of Today now
 function show(v){
   let anchor = null;
   if (VIEW_ALIAS[v]) [v, anchor] = VIEW_ALIAS[v];
-  v = VIEWS.includes(v) ? v : "live";             // 2026-12-04: the Live page (mockup v4) is the landing page; 4 Rules is one tab over
+  v = VIEWS.includes(v) ? v : "home";             // 2026-12-04: the Live page (mockup v4) is the landing page; 4 Rules is one tab over
   if (show.cur !== v) { try { window.scrollTo(0, 0); } catch(e){} show.cur = v; }    // a new page starts at its top (phones scroll the window)
   $$("nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   const nm = $("#navMore"); if (nm){ nm.open = false; nm.classList.toggle("cur", MORE_VIEWS.includes(v)); }
   $$(".view").forEach(s => s.hidden = s.id !== "v-" + v);
   if (anchor === "tdBooksSec") $("#tdBooksMore").open = true;
   if (v === "news"){ newsUnread = 0; $("#newsBadge").hidden = true; }
-  ({live:() => Live.show(), rules:loadFour, today:() => Today.load(true), trade:() => DeskChart.show(), news:loadNews, paper:loadPaper, scan:loadScanner, markets:loadMarkets, journal:()=>loadJournal(), review:() => { loadReview(); Review2.load(); }, research:loadResearch, learning:loadLearning}[v] || (()=>{}))();
+  ({home:() => V5.home(), kalshi:() => V5.kalshi(), live:() => Live.show(), rules:loadFour, today:() => Today.load(true), trade:() => DeskChart.show(), news:loadNews, paper:loadPaper, scan:loadScanner, markets:loadMarkets, journal:()=>loadJournal(), review:() => { loadReview(); Review2.load(); }, research:() => { loadResearch(); V5.tests(); }, learning:() => { loadLearning(); V5.m1(); }}[v] || (()=>{}))();
   if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView({block: "start"}); }, 60);
 }
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -1649,6 +1685,74 @@ $("#navMore").addEventListener("toggle", e => {          // phones: the menu ope
   if (e.target.open){ const n = $("nav"); if (n.scrollWidth > n.clientWidth) n.scrollTo({left: n.scrollWidth, behavior: "smooth"}); }
 });
 document.addEventListener("click", e => { const m = $("#navMore"); if (m.open && !m.contains(e.target)) m.open = false; });
+
+
+/* ---------- v5: Home, Kalshi, Research tests, Learning M1 (read only; every number from /api/v4/*) ---------- */
+const V5 = (() => {
+  const e = (m) => `<div class="v5e">${esc(m)}</div>`;
+  const get = async (p) => { try { return await api(p); } catch(x){ return {__err: String(x.message || x)}; } };
+  const cap = (t) => `<div class="v5cap">${esc(t)}</div>`;
+  const num = (v) => v == null || v === "" ? "—" : money(Number(v));
+  const px = (v) => v == null || v === "" || isNaN(Number(v)) ? "—" : Number(v).toFixed(2);
+  const cls = (v) => v > 0 ? "u" : v < 0 ? "d" : "m";
+  const err = (j) => j && j.__err;
+  async function home(){
+    const j = await get("api/v4/home");
+    if (err(j)){ ["hmBooks","hmAlerts","hmKalshi","hmPos","hmCrew"].forEach(i => $("#" + i).innerHTML = e("Could not load: " + j.__err)); return; }
+    $("#hmLabel").textContent = (j.label || "") + (j.since ? ` Counted since ${j.since}.` : "");
+    const b = j.books || [];
+    $("#hmBooks").innerHTML = b.length ? `<table class="v5t"><thead><tr><th>Ledger</th><th class="n">Today</th><th class="n">Net</th><th class="n">Trades</th><th class="n">Open</th></tr></thead><tbody>${b.map(r =>
+      `<tr><td>${esc(r.label || r.ledger)}</td><td class="n ${cls(r.today)}">${num(r.today)}</td><td class="n ${cls(r.net)}">${num(r.net)}</td><td class="n">${esc(r.trades)}</td><td class="n">${esc(r.open)}</td></tr>`).join("")}</tbody></table>` + cap("Source: the desk's tracking report. Each ledger is its own account. They are not added into one fake total. Under 30 trades is not evidence.") : e(j.books_why ? "Books unavailable: " + j.books_why : "No ledgers yet.");
+    const al = j.alerts || [];
+    $("#hmAlerts").innerHTML = al.length ? `<table class="v5t"><tbody>${al.map(a => `<tr><td class="w">${esc(hhmm(a.ts))}</td><td>${esc(String(a.text || "").split("\n")[0].slice(0, 160))}</td></tr>`).join("")}</tbody></table>` : e("No alerts today.");
+    const k = j.kalshi || {};
+    $("#hmKalshi").innerHTML = k.available ? ((k.fills || []).length ? `<table class="v5t"><thead><tr><th>Market</th><th>Side</th><th class="n">Paid</th><th class="n">Qty</th></tr></thead><tbody>${k.fills.map(f => `<tr><td>${esc(f.ticker)}</td><td>${esc(f.side)}</td><td class="n">${px(f.price)}</td><td class="n">${esc(f.count)}</td></tr>`).join("")}</tbody></table>` : e("The paper bot has no fills yet.")) + cap("Source: the Kalshi paper bot's own files. Paper only.") : e(k.why || "No Kalshi data on this machine.");
+    const ps = j.positions || [];
+    $("#hmPos").innerHTML = (ps.length ? `<table class="v5t"><thead><tr><th>Ledger</th><th>Kind</th><th>Position</th><th class="n">Entry</th><th class="n">P/L now</th><th>Exit rule</th></tr></thead><tbody>${ps.map(p => `<tr><td>${esc(p.ledger)}</td><td>${esc(p.kind)}</td><td>${esc(p.ticker)} ${esc(p.desc || "")}</td><td class="n">${px(p.entry)}</td><td class="n ${cls(p.mark)}">${num(p.mark)}</td><td class="m">${esc(p.next || "")}</td></tr>`).join("")}</tbody></table>` : e("No open paper positions right now."))
+      + (k.available && (k.fills || []).length ? `<table class="v5t" style="margin-top:8px"><thead><tr><th>Kalshi paper</th><th>Side</th><th class="n">Paid</th><th class="n">Mark 5m</th><th>Closes ET</th></tr></thead><tbody>${k.fills.map(f => `<tr><td>${esc(f.ticker)}</td><td>${esc(f.side)}</td><td class="n">${px(f.price)}</td><td class="n">${px(f.mark_5m)}</td><td>${esc(String(f.close_et || "").slice(5, 16))}</td></tr>`).join("")}</tbody></table>` : "")
+      + cap("Source: /api/v4/positions (OPEN, every ledger). Marks are the last mark the desk stored. Options held by you are on My trades.");
+    const c = j.crew || {};
+    $("#hmCrew").innerHTML = c.available ? ((c.workers || []).length ? `<table class="v5t"><thead><tr><th>Worker</th><th>State</th><th>Doing</th></tr></thead><tbody>${c.workers.map(w => `<tr><td><b>${esc(w.worker)}</b></td><td class="${w.state === "done" ? "u" : w.state === "failed" || w.state === "blocked" ? "d" : "w"}">${esc(w.state)}</td><td>${esc(w.text)}</td></tr>`).join("")}</tbody></table>` : e("No crew status lines yet.")) + cap("Data source: " + c.source + ". Read only; this page never sends anything to a worker.") : e(c.why || "No crew data on this machine.");
+  }
+  async function kalshi(){
+    const j = await get("api/v4/kalshi");
+    if (err(j)){ ["kaOrders","kaFills","kaTests"].forEach(i => $("#" + i).innerHTML = e("Could not load: " + j.__err)); return; }
+    if (!j.available){ ["kaOrders","kaFills"].forEach(i => $("#" + i).innerHTML = e(j.why)); }
+    else {
+      $("#kaOrders").innerHTML = (j.orders || []).length ? `<table class="v5t"><thead><tr><th>Time</th><th>Market</th><th>Side</th><th class="n">Price</th><th>Note</th></tr></thead><tbody>${j.orders.map(o => `<tr><td>${esc(o.time)}</td><td>${esc(o.market)}</td><td>${esc(o.side)}</td><td class="n">${px(o.price)}</td><td class="m">${esc(o.note)}</td></tr>`).join("")}</tbody></table>` + cap("Source: " + j.source) : e("No resting orders logged yet.");
+      const s = j.summary;
+      $("#kaFills").innerHTML = ((j.fills || []).length ? `<table class="v5t"><thead><tr><th>Time ET</th><th>Market</th><th>Side</th><th class="n">Price</th><th class="n">Qty</th><th class="n">Mark 5m</th><th>Closes ET</th></tr></thead><tbody>${j.fills.map(f => `<tr><td>${esc(String(f.ts_et || "").slice(5, 16))}</td><td>${esc(f.ticker)}</td><td>${esc(f.side)}</td><td class="n">${px(f.price)}</td><td class="n">${esc(f.count)}</td><td class="n">${px(f.mark_5m)}</td><td>${esc(String(f.close_et || "").slice(5, 16))}</td></tr>`).join("")}</tbody></table>` : e("No paper fills yet."))
+        + (s ? `<div class="v5cap">Day ${esc(s.day_et)}: ${esc(s.fills)} fills, ${esc(s.contracts)} contracts, ${esc(s.settled)} settled (${num(s.settled_pnl)}), equity ${px(s.equity_end)}. A handful of fills says nothing about whether the rule works; no verdict is shown.</div>` : "");
+    }
+    const t = j.tests || [];
+    $("#kaTests").innerHTML = t.length ? `<table class="v5t"><thead><tr><th>Test</th><th>What</th><th class="n">Trial</th><th>Status</th></tr></thead><tbody>${t.map(x => `<tr><td><b>${esc(x.test)}</b></td><td>${esc(x.what)}</td><td class="n">${esc(x.trials ?? "—")}</td><td class="${esc(x.word)}">${esc(x.word)}<div class="m" style="font-weight:400">${esc(x.verdict)}</div></td></tr>`).join("")}</tbody></table>` + cap("Source: the research ledger rows for these tests. Pass rule for every Kalshi test: all 4 research gates, then the sealed 30% once.") : e("The research ledger is not on this machine, so test status is not shown.");
+  }
+  let RT = null, rtF = "ALL";
+  function rtDraw(){
+    const rows = (RT.rows || []).filter(r => rtF === "ALL" || r.word === rtF).slice().reverse();
+    $("#rtBody").innerHTML = rows.length ? `<table class="v5t"><thead><tr><th class="n">Row</th><th>Test</th><th>Data and window</th><th>Result and gates</th><th class="n">Trial</th><th>Verdict</th></tr></thead><tbody>${rows.map(r =>
+      `<tr><td class="n">${esc(r.row)}</td><td>${esc(r.test)}</td><td class="m">${esc(r.book)}; ${esc(r.window)}</td><td>${esc(r.result)}${r.pf && r.pf !== "-" ? `<div class="m">PF / CI: ${esc(r.pf)}</div>` : ""}</td><td class="n">${esc(r.trials ?? "—")}</td><td class="${esc(r.word)}">${esc(r.word)}<div class="m" style="font-weight:400">${esc(r.verdict)}</div></td></tr>`).join("")}</tbody></table>` : e("No tests match this filter.");
+  }
+  async function tests(){
+    const j = await get("api/v4/research-tests");
+    if (err(j)){ $("#rtBody").innerHTML = e("Could not load: " + j.__err); return; }
+    if (!j.available){ $("#rtFilter").innerHTML = ""; $("#rtBody").innerHTML = e(j.why); return; }
+    RT = j; $("#rtSub").textContent = `${j.rows.length} ledger rows, ${j.trials ?? "?"} trials counted. ${j.source}`;
+    const words = ["ALL", ...Object.keys(j.counts || {})];
+    $("#rtFilter").innerHTML = words.map(w => `<button type="button" data-w="${esc(w)}" aria-pressed="${w === rtF}">${esc(w)}${w === "ALL" ? "" : " " + j.counts[w]}</button>`).join("");
+    $("#rtFilter").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; rtF = b.dataset.w; $$("#rtFilter button").forEach(x => x.setAttribute("aria-pressed", x === b)); rtDraw(); };
+    rtDraw();
+  }
+  async function m1(){
+    const j = await get("api/v4/m1");
+    if (err(j)){ $("#m1Body").innerHTML = e("Could not load: " + j.__err); return; }
+    const lab = `<div class="v5cap">Labeled forward paper trades so far: <b>${j.labeled_forward == null ? "none yet (the Review table is empty)" : esc(j.labeled_forward)}</b>. M1 is re-tested only when a rule has a few hundred clean labeled trades, as a new pre-registered trial.</div>`;
+    if (!j.available){ $("#m1Body").innerHTML = e(j.why) + lab; return; }
+    $("#m1Body").innerHTML = `<div style="padding:8px 10px"><b class="d">${esc(j.verdict || "")}</b></div>` + ((j.table || []).length ? `<table class="v5t"><thead><tr><th>etf10_rsi2 (backtest, walk-forward)</th><th>First run (bugs)</th><th>Corrected run</th></tr></thead><tbody>${j.table.map(r => `<tr><td>${esc(r.measure)}</td><td>${esc(r.first)}</td><td>${esc(r.corrected)}</td></tr>`).join("")}</tbody></table>` : "")
+      + (j.plain ? `<div class="v5cap"><b>Plain read:</b> ${esc(j.plain)}</div>` : "") + lab + cap("Source: " + j.source);
+  }
+  return {home, kalshi, tests, m1};
+})();
 
 /* ---------- polling ---------- */
 async function poll(){
