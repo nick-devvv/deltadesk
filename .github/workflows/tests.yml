@@ -1,14 +1,27 @@
-     name: tests
-     on:
-       push:
-       pull_request:
-     jobs:
-       pytest:
-         runs-on: ubuntu-latest
-         steps:
-           - uses: actions/checkout@v4
-           - uses: actions/setup-python@v5
-             with:
-               python-version: "3.12"
-           - run: pip install -r requirements.txt
-           - run: python -m pytest -q tests/
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # Headless browser, so the page tests (phone layout, Live page, 4 Rules) run here too instead of skipping.
+      # Test-only tooling: not in requirements.txt, never installed on the desk server.
+      - run: pip install playwright==1.65.3
+      - run: python -m playwright install --with-deps chromium
+      - name: Full test suite
+        run: python -m pytest -q -rs tests/ 2>&1 | tee pytest.out; exit ${PIPESTATUS[0]}
+      - name: Fail if any browser test was skipped
+        run: |
+          if grep -Ei "SKIPPED.*(playwright|headless browser)" pytest.out; then
+            echo "A browser test was skipped: the headless browser is not working in CI."; exit 1
+          fi
+          echo "No browser test was skipped."
+      - name: Show that the browser tests ran
+        run: python -m pytest -v tests/test_v4_ui_page.py -k "phone or renders or browser" 2>&1 | grep -E "PASSED|FAILED|SKIPPED|passed|failed"
