@@ -18,7 +18,7 @@ import kalshi_data as kd  # noqa: E402
 
 WIN = os.environ.get("T93_WINDOW", "research")
 OUT = os.path.expanduser("~/trading/data/t93")
-LO, HI, N_RAND, SEED, TRIALS = 0.50, 0.95, 1000, 93, 121
+LO, HI, N_RAND, SEED, TRIALS = 0.50, 0.95, 1000, 93, 124   # trial 121; Bonferroni uses the running count at scoring (124)
 NY = "America/New_York"
 
 
