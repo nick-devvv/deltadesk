@@ -331,7 +331,7 @@ def test_four_rules_tab_renders_on_a_phone(tmp_path, monkeypatch):
             assert "SSO trend core" in cards[3] and "1 (+$45.10)" in cards[3].replace("⁠", "")
             noise = pg.inner_text("#frNoise")
             assert "Noise band, 0DTE options" in noise and "T42: FAIL" in noise
-            pg.click("#frNoise details.more > summary")
+            pg.click("#frNoise details.more > summary:has-text(\"Trades\")")   # PR #29 added a Report <details> before Trades
             assert "VOID" in pg.inner_text("#frNoise") and "Not counted" in pg.inner_text("#frNoise")
             assert "PAPER" in pg.inner_text("#frNote")
             wide = pg.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
