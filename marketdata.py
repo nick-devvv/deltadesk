@@ -154,6 +154,14 @@ class Fallback(Provider):
     executable = False
 
     def bars_1m(self, ticker):
+        import broker
+        if broker.configured():                       # Alpaca IEX 1m bars are real time; Yahoo's 1m can lag by minutes
+            try:
+                df, _ = broker.bars_1m(ticker)
+            except Exception:
+                df = None
+            if df is not None and len(df):
+                return df
         import chartdata
         m1 = chartdata._dl(ticker, "5d", "1m", True)
         if m1 is None or m1.empty:

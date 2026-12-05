@@ -50,7 +50,18 @@ def feed_status(ticker, meta, prov, sess_state, n_candles):
         out.update(state="unavailable", why=(meta or {}).get("error") or "no bars")
         return out
     if not p.executable:
-        out.update(state="delayed", why="Schwab isn't connected: delayed fallback bars, not tradable")
+        why = "Schwab isn't connected: fallback bars (Alpaca IEX, else Yahoo), not tradable"
+        try:                                           # say WHY Schwab isn't connected (expired 7-day login, rejected, missing)
+            import schwab
+            st = schwab.status(verify=False)
+            if st.get("state") not in (None, "connected", "test"):
+                act = (st.get("action") or "").strip()
+                act = (act[:1].upper() + act[1:] + ". ") if act else ""
+                why = f"Schwab is {st['state']}: {st.get('why') or 'no detail'}. {act}Until then these are fallback bars, not tradable"
+            out["schwab_state"] = st.get("state")
+        except Exception:
+            pass
+        out.update(state="delayed", why=why)
         return out
     if sess_state not in LIVE_STATES:
         quiet = "pre-market" if sess_state == "PREMARKET" else "after hours" if sess_state == "AFTER HOURS" else "market closed"
