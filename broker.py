@@ -92,7 +92,7 @@ def bars_multi(tickers, start_iso, timeframe="15Min"):
 
 def daily_bars(ticker, start="2016-01-01"):
     """Daily bars, split and dividend adjusted (adjustment=all), consolidated (sip: free for data older than 15 minutes).
-    Returns (frame indexed by date with Open/Close, error). Used by t90_pension.py after the close."""
+    Returns (frame indexed by date with Open/High/Low/Close/Volume, error). Used by t90_pension.py after the close and wrds_lab/t95_picks.py."""
     import pandas as pd
     q = urllib.parse.urlencode({"timeframe": "1Day", "start": start, "adjustment": "all", "feed": "sip", "limit": 10000, "sort": "asc"})
     j, err = _req("GET", DATA, f"/v2/stocks/{urllib.parse.quote(ticker.upper())}/bars?{q}")
@@ -100,7 +100,8 @@ def daily_bars(ticker, start="2016-01-01"):
     if not rows:
         return None, err or "no bars"
     idx = pd.DatetimeIndex(pd.to_datetime([b["t"] for b in rows], utc=True).tz_convert("America/New_York").tz_localize(None).normalize())
-    return pd.DataFrame({"Open": [b["o"] for b in rows], "Close": [b["c"] for b in rows]}, index=idx), None
+    return pd.DataFrame({"Open": [b["o"] for b in rows], "Close": [b["c"] for b in rows], "High": [b["h"] for b in rows],
+                         "Low": [b["l"] for b in rows], "Volume": [b.get("v", 0) for b in rows]}, index=idx), None
 
 
 def quote_latest(ticker):

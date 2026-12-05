@@ -28,7 +28,7 @@ ENDPOINTS = [
     "api/policy", "api/knowledge", "api/kronos", "api/schwab/status", "api/schwab/login", "api/schwab/connect",
     "api/schwab/disconnect", "api/schwab/restart-stream", "api/v4?since=", "api/v4/positions", "api/v4/kill", "api/v4/enable",
     "api/v4/decisions", "api/health", "api/v4/rules",
-    "api/v4/home", "api/v4/research-tests", "api/v4/kalshi", "api/v4/m1",   # 2026-12-05: mockup v5 panels (home_view.py), read only
+    "api/v4/t95", "api/v4/home", "api/v4/research-tests", "api/v4/kalshi", "api/v4/m1",   # 2026-12-05: mockup v5 panels (home_view.py), read only
     "api/v4/live", "api/v4/ladder", "api/v4/tape", "api/v4/review", "api/v4/review/note",     # 2026-12-04: the Live page and Review section (live_view.py, review_labels.py); read only except the review note
 ]
 # Every panel, number and control the page had (element ids), the old Research ids now on Today, and the Today page's own.

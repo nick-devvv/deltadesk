@@ -1225,6 +1225,7 @@ dl.dd dt.h,dl.dd dd.h{grid-column:1/-1;text-align:left;color:var(--ink);font-wei
     <section class="view page" id="v-research" hidden aria-label="Rules and research">
       <h1>Rules</h1>
       <p class="lead">The rules every plan, the paper engine and Chart use.</p>
+      <div class="box" id="t95Box" style="margin-bottom:16px"><div class="ph"><h2>T95 stock book<span class="chip paper">PAPER</span><span class="chip dim">CANDIDATE, PAPER</span><small>5 stocks, monthly, its own book</small></h2></div><div class="bd" id="t95Body"><div class="v5e">Loading…</div></div></div>
       <div class="box" id="rtBox" style="margin-bottom:16px"><div class="ph"><h2>Every test ever run<small id="rtSub">rule, result, trial number and verdict, read from the research ledger</small></h2></div>
         <div class="v5f" id="rtFilter" role="group" aria-label="Filter tests"></div><div class="bd v5w" id="rtBody"><div class="v5e">Loading…</div></div></div>
       <div class="grid2">
@@ -1677,7 +1678,7 @@ function show(v){
   $$(".view").forEach(s => s.hidden = s.id !== "v-" + v);
   if (anchor === "tdBooksSec") $("#tdBooksMore").open = true;
   if (v === "news"){ newsUnread = 0; $("#newsBadge").hidden = true; }
-  ({home:() => V5.home(), kalshi:() => V5.kalshi(), live:() => Live.show(), rules:loadFour, today:() => Today.load(true), trade:() => DeskChart.show(), news:loadNews, paper:loadPaper, scan:loadScanner, markets:loadMarkets, journal:()=>loadJournal(), review:() => { loadReview(); Review2.load(); }, research:() => { loadResearch(); V5.tests(); }, learning:() => { loadLearning(); V5.m1(); }}[v] || (()=>{}))();
+  ({home:() => V5.home(), kalshi:() => V5.kalshi(), live:() => Live.show(), rules:loadFour, today:() => Today.load(true), trade:() => DeskChart.show(), news:loadNews, paper:loadPaper, scan:loadScanner, markets:loadMarkets, journal:()=>loadJournal(), review:() => { loadReview(); Review2.load(); }, research:() => { loadResearch(); V5.t95(); V5.tests(); }, learning:() => { loadLearning(); V5.m1(); }}[v] || (()=>{}))();
   if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView({block: "start"}); }, 60);
 }
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -1751,7 +1752,21 @@ const V5 = (() => {
     $("#m1Body").innerHTML = `<div style="padding:8px 10px"><b class="d">${esc(j.verdict || "")}</b></div>` + ((j.table || []).length ? `<table class="v5t"><thead><tr><th>etf10_rsi2 (backtest, walk-forward)</th><th>First run (bugs)</th><th>Corrected run</th></tr></thead><tbody>${j.table.map(r => `<tr><td>${esc(r.measure)}</td><td>${esc(r.first)}</td><td>${esc(r.corrected)}</td></tr>`).join("")}</tbody></table>` : "")
       + (j.plain ? `<div class="v5cap"><b>Plain read:</b> ${esc(j.plain)}</div>` : "") + lab + cap("Source: " + j.source);
   }
-  return {home, kalshi, tests, m1};
+  async function t95(){
+    const j = await get("api/v4/t95");
+    if (err(j)){ $("#t95Body").innerHTML = e("Could not load: " + j.__err); return; }
+    const head = `<div class="v5cap"><b>Candidate, paper.</b> ${esc(j.label || "")} Its own book of $${Number(j.start_equity || 0).toLocaleString()} (a setting); not added to any other book. Needs ${esc(j.needed_months)} forward months before a first read.</div>`;
+    if (!j.months_planned){
+      const why = !j.enabled ? "The ledger is switched off on this desk (config t95_book)." : j.picks_file === "missing" ? "Waiting for the first monthly picks file. The picks are made on Nick's Mac and copied in; the desk cannot make them itself." : "Picks are in. The first rebalance is the first open of the month.";
+      $("#t95Body").innerHTML = e("No rebalance yet. " + why) + head; return;
+    }
+    const pl = (j.plans || []).slice().reverse();
+    $("#t95Body").innerHTML = head + `<div class="v5cap">Months planned ${esc(j.months_planned)}, opened ${esc(j.months_executed)}, missed ${esc(j.months_missed)}. Realized <b>${money(j.realized)}</b> on $${Number(j.start_equity).toLocaleString()} (closed trades only).</div>`
+      + `<table class="v5t"><thead><tr><th>Month</th><th>Signal day</th><th>Picks</th><th>Result</th></tr></thead><tbody>${pl.map(p => `<tr><td>${esc(p.month)}</td><td>${esc(p.signal_month_end)}</td><td>${esc((p.picks || []).join(", ") || "none")}</td><td>${esc(p.executed || "waiting")}</td></tr>`).join("")}</tbody></table>`
+      + ((j.open || []).length ? `<table class="v5t" style="margin-top:8px"><thead><tr><th>Open</th><th class="n">Qty</th><th class="n">Entry</th></tr></thead><tbody>${j.open.map(o => `<tr><td>${esc(o.ticker)}</td><td class="n">${esc(o.qty)}</td><td class="n">${px(o.entry)}</td></tr>`).join("")}</tbody></table>` : "")
+      + cap("Source: the desk's own T95 ledger file. Simulated fills (T32 costs), never real money.");
+  }
+  return {home, kalshi, tests, m1, t95};
 })();
 
 /* ---------- polling ---------- */
