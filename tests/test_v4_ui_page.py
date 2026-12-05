@@ -28,6 +28,7 @@ ENDPOINTS = [
     "api/policy", "api/knowledge", "api/kronos", "api/schwab/status", "api/schwab/login", "api/schwab/connect",
     "api/schwab/disconnect", "api/schwab/restart-stream", "api/v4?since=", "api/v4/positions", "api/v4/kill", "api/v4/enable",
     "api/v4/decisions", "api/health", "api/v4/rules",
+    "api/v4/home", "api/v4/research-tests", "api/v4/kalshi", "api/v4/m1",   # 2026-12-05: mockup v5 panels (home_view.py), read only
     "api/v4/live", "api/v4/ladder", "api/v4/tape", "api/v4/review", "api/v4/review/note",     # 2026-12-04: the Live page and Review section (live_view.py, review_labels.py); read only except the review note
 ]
 # Every panel, number and control the page had (element ids), the old Research ids now on Today, and the Today page's own.
@@ -79,9 +80,10 @@ def test_every_panel_label_and_switch_is_still_there():
 def test_live_is_the_landing_page_and_the_old_research_link_still_works():
     """Nick, 2026-11-17: track the 4 rules like the v3 page. 2026-12-04 (mockup v4 approved): the Live page is first and opens by
     default; the 4 Rules tab is one tab over and unchanged."""
-    assert 'const VIEWS = ["live","rules","today",' in HTML and 'v = VIEWS.includes(v) ? v : "live"' in HTML
+    assert 'const VIEWS = ["home","live","rules","today",' in HTML and 'v = VIEWS.includes(v) ? v : "home"' in HTML   # 2026-12-05: Home is the landing page (mockup v5)
     assert re.search(r'VIEW_ALIAS = \{lab: \["today", "tdBooksSec"\]\}', HTML)
-    assert re.search(r'<a href="#live" aria-current="page" data-v="live"', HTML)
+    assert re.search(r'<a href="#home" aria-current="page" data-v="home"', HTML)
+    assert re.search(r'<a href="#live" data-v="live"', HTML)
     assert re.search(r'<a href="#rules" data-v="rules"', HTML)
     assert re.search(r'<section class="view page rules" id="v-rules" hidden aria-label="4 Rules">', HTML)
     assert re.search(r'<section class="view page" id="v-today" hidden aria-label="Today">', HTML)
@@ -268,10 +270,10 @@ def test_decluttered_nav_and_the_news_page():
     nav = re.search(r'<nav aria-label="Views">(.*?)</nav>', HTML, re.S).group(1)
     main_nav = nav.split('<details class="navmore"')[0]
     # 2026-12-04 (mockup v4 approved by Nick): Live, 4 Rules, Review, Research, Journal on top; every other page under More, none removed
-    assert re.findall(r'data-v="([a-z]+)"', main_nav) == ["live", "rules", "review", "research", "journal"]
+    assert re.findall(r'data-v="([a-z]+)"', main_nav) == ["home", "live", "rules", "review", "research", "kalshi", "journal"]
     more = nav.split('<details class="navmore"')[1]
     assert re.findall(r'data-v="([a-z]+)"', more) == ["today", "trade", "news", "markets", "scan", "learning", "paper"]
-    assert 'const VIEWS = ["live","rules","today","trade","news",' in HTML and 'id="v-news"' in HTML
+    assert 'const VIEWS = ["home","live","rules","today","trade","news",' in HTML and 'id="v-news"' in HTML
     assert re.findall(r'data-tab="([a-z]+)"', HTML) == ["watch", "feed"]          # no tiny news tab any more
     news = re.search(r'<section class="view page" id="v-news".*?</section>', HTML, re.S).group(0)
     assert 'id="newsList"' in news and 'data-nf="key"' in news and 'data-nf="all"' in news

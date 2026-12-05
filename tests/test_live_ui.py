@@ -17,15 +17,15 @@ def block(start, end):
 
 def test_every_old_page_is_still_reachable_and_unused_ones_sit_under_more():
     nav = block('<nav aria-label="Views">', "</nav>")
-    for v in OLD_VIEWS + ["live"]:
+    for v in OLD_VIEWS + ["live", "home", "kalshi"]:
         assert f'data-v="{v}"' in nav, v
         assert f'id="v-{v}"' in HTML, v
     primary, more = nav.split('<details class="navmore"')
-    for v in ("live", "rules", "review", "research", "journal"):
+    for v in ("home", "live", "rules", "review", "research", "kalshi", "journal"):
         assert f'data-v="{v}"' in primary
     for v in ("today", "trade", "news", "markets", "scan", "learning", "paper"):
         assert f'data-v="{v}"' in more, v
-    assert re.search(r"const VIEWS = \[[^\]]*\"live\"", HTML) and 'v = VIEWS.includes(v) ? v : "live"' in HTML
+    assert re.search(r"const VIEWS = \[[^\]]*\"live\"", HTML) and 'v = VIEWS.includes(v) ? v : "home"' in HTML
 
 
 def test_live_page_has_every_v4_panel():
